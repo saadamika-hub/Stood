@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STOOD — Zürich Student Perks &amp; Places</title>
+<script>
+(function(){
+  try {
+    var t = JSON.parse(localStorage.getItem('stood_theme') || '"auto"');
+    if (t && t !== 'auto') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --b: #3d7cf5;
+  --b2: #1e5be0;
+  --n: #07166e;
+  --m: #556594;
+  --bg: #f4f7ff;
+  --w: #ffffff;
+  --w2: #ffffff;
+  --ln: rgba(7, 22, 110, 0.12);
+  --pl: #e6edff;
+  --ok: #129c5b;
+  --wn: #d6453d;
+  --gd: #fdb813;
+  --sh1: 0 6px 20px rgba(7, 22, 110, 0.08);
+  --sh2: 0 12px 32px rgba(7, 22, 110, 0.22);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --n: #e9eeff;
+    --m: #9aa8d8;
+    --bg: #0b1230;
+    --w: #141d4a;
+    --w2: #1b265c;
+    --ln: rgba(255, 255, 255, 0.14);
+    --pl: #223073;
+    --sh1: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --sh2: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+}
+:root[data-theme="dark"] {
+  --n: #e9eeff;
+  --m: #9aa8d8;
+  --bg: #0b1230;
+  --w: #141d4a;
+  --w2: #1b265c;
+  --ln: rgba(255, 255, 255, 0.14);
+  --pl: #223073;
+  --sh1: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --sh2: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+*, *:before, *:after { box-sizing: inherit; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--n);
+  font: 15.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; cursor: pointer; }
+a { color: var(--b); font-weight: 700; cursor: pointer; text-decoration: none; }
+
+/* Global Error Boundary Banner */
+#err-banner {
+  display: none;
+  position: fixed;
+  top: 10px; left: 10px; right: 10px;
+  background: #d6453d;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* Auth & Splash */
+.au {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.hero {
+  background: linear-gradient(180deg, #3d7cf5 25%, #071d85 100%);
+  padding: 36px 20px 56px;
+  text-align: center;
+}
+.shx {
+  background: var(--w);
+  border-radius: 30px 30px 0 0;
+  margin-top: -28px;
+  padding: 26px 20px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+h1 { font-size: 27px; margin: 0 0 8px; text-align: center; }
+.sub { color: var(--m); text-align: center; margin: 0 0 18px; }
+.in {
+  width: 100%;
+  padding: 15px 18px;
+  border: 2px solid var(--ln);
+  border-radius: 24px;
+  font: inherit;
+  background: var(--w);
+  color: var(--n);
+  margin-bottom: 12px;
+  outline: none;
+}
+.in:focus { border-color: var(--b); }
+.em { display: flex; gap: 8px; }
+.em .in { flex: 1; min-width: 0; }
+.dm {
+  margin-bottom: 12px;
+  padding: 0 12px;
+  border: 2px solid var(--ln);
+  border-radius: 24px;
+  background: var(--w);
+  color: var(--n);
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  max-width: 54%;
+}
+.pw { position: relative; }
+.ey {
+  position: absolute;
+  right: 14px;
+  top: 13px;
+  border: 0;
+  background: none;
+  color: var(--n);
+  padding: 4px;
+}
+.bt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--b);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16.5px;
+  box-shadow: 0 8px 20px rgba(61, 124, 245, 0.34);
+  transition: transform 0.12s, opacity 0.15s;
+}
+.bt:active { transform: scale(0.985); }
+.bt.wh { background: #fff; color: #07166e; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18); }
+.bt.ghost {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+.bt.sm { width: auto; padding: 10px 16px; font-size: 14.5px; white-space: nowrap; }
+.bt.dis { opacity: 0.48; }
+.bt.sec { background: var(--pl); color: var(--n); box-shadow: none; }
+.bt.warn { background: var(--wn); color: #fff; }
+.bt.ol { background: var(--w); color: var(--n); border: 2px solid var(--n); box-shadow: none; }
+.ft { text-align: center; color: var(--m); margin: auto 0 0; padding-top: 18px; }
+.er { color: var(--wn); text-align: center; min-height: 20px; margin: 0 0 8px; font-weight: 600; font-size: 14px; }
+.bigc {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: var(--pl);
+  margin: 8px auto 22px;
+  display: flex; align-items: center; justify-content: center;
+}
+.dk {
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: var(--b);
+  color: #fff;
+  font-size: 40px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* App Header & Navigation */
+.ah {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #3d7cf5 0%, #0b2c9e 100%);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+.mk-wrap { display: flex; align-items: center; gap: 10px; }
+.mk {
+  background: #fff;
+  color: #3d7cf5;
+  font: 900 24px Impact, "Arial Narrow", system-ui, sans-serif;
+  width: 38px; height: 38px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+.sch-pill {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 195px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hr { display: flex; gap: 10px; align-items: center; }
+.bell {
+  position: relative;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.dot {
+  position: absolute;
+  top: 8px; right: 10px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gd);
+}
+.av {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: #3d7cf5;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+/* Main Content & Cards */
+.pg {
+  padding: 18px 16px 110px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.hi { font-size: 27px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+.mt { color: var(--m); }
+.srch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--w);
+  border: 2px solid var(--ln);
+  border-radius: 26px;
+  padding: 0 14px;
+  color: var(--b);
+  margin: 12px 0 8px;
+  box-shadow: var(--sh1);
+}
+.srch:focus-within { border-color: var(--b); }
+.srch input {
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 13px 0;
+  font: inherit;
+  color: var(--n);
+  outline: 0;
+  min-width: 0;
+}
+.clr-q {
+  border: 0;
+  background: var(--pl);
+  color: var(--n);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex: none;
+}
+.qpills {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  scrollbar-width: none;
+}
+.qpills::-webkit-scrollbar { display: none; }
+.qpill {
+  flex: none;
+  border: 1.5px solid var(--ln);
+  background: var(--w);
+  color: var(--n);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.qpill.on { background: var(--b); color: #fff; border-color: var(--b); }
+
+.pc {
+  background: linear-gradient(135deg, #07166e 0%, #1534b8 100%);
+  color: #fff;
+  border-radius: 24px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 16px;
+  box-shadow: var(--sh1);
+}
+.big { font-size: 32px; font-weight: 700; }
+.gd { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #6fd256; margin-right: 8px; }
+.wb { border: 0; background: #fff; color: #07166e; font-weight: 700; border-radius: 99px; padding: 11px 16px; white-space: nowrap; }
+
+.row2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.row2 h3 { margin: 0; font-size: 20px; font-weight: 700; }
+.cnt-badge {
+  background: var(--pl);
+  color: var(--b);
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.chips { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips.wr { flex-wrap: wrap; }
+.chip {
+  flex: none;
+  border: 2px solid var(--ln);
+  background: var(--w);
+  color: var(--n);
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.chip.on { background: #07166e; color: #fff; border-color: #07166e; }
+.chip.pr-on { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+.plc {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--w);
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  padding: 11px;
+  margin: 10px 0;
+  box-shadow: var(--sh1);
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.plc:active { transform: scale(0.99); }
+.ph {
+  width: 68px; height: 68px;
+  border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  flex: none;
+}
+.inf { flex: 1; min-width: 0; }
+.inf b { font-size: 16.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta-ln { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--m); font-size: 13px; margin-top: 2px; }
+.card-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pl {
+  display: inline-block;
+  background: var(--pl);
+  color: var(--n);
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 12.5px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pr-pill {
+  display: inline-block;
+  background: rgba(18, 156, 91, 0.14);
+  color: var(--ok);
+  border-radius: 99px;
+  padding: 4px 9px;
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.wlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--w2);
+  border: 1.5px solid var(--ln);
+  color: var(--b);
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wlink:hover { border-color: var(--b); }
+.ch { color: var(--b); font-size: 24px; font-weight: 700; }
+.hb { border: 0; background: none; color: var(--b); font-size: 24px; line-height: 1; padding: 4px 6px; cursor: pointer; flex: none; }
+
+/* Bottom Nav */
+nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  background: var(--w);
+  border-top: 1px solid var(--ln);
+  padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+}
+nav button {
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--m);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+nav .ic { padding: 5px 16px; border-radius: 99px; display: flex; }
+nav .on { color: var(--b); }
+nav .on .ic { background: var(--pl); }
+
+/* Interactive Map */
+.mpw {
+  position: relative;
+  height: calc(100vh - 128px);
+  height: calc(100dvh - 128px);
+  min-height: 440px;
+  overflow: hidden;
+}
+#map {
+  position: absolute;
+  inset: 0;
+  background: #e6eef5;
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#lay { position: absolute; will-change: transform; }
+.tl { position: absolute; inset: 0; }
+#lay img {
+  position: absolute;
+  width: 256px; height: 256px;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+.ov {
+  position: absolute;
+  top: 8px; left: 12px; right: 12px;
+  z-index: 14;
+  pointer-events: none;
+}
+.ov > * { pointer-events: auto; }
+.map-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-top-row .srch {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  box-shadow: var(--sh2);
+}
+.flt-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--w);
+  color: var(--n);
+  border: 2px solid var(--ln);
+  border-radius: 24px;
+  padding: 11px 15px;
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: var(--sh2);
+  white-space: nowrap;
+}
+.flt-btn.active {
+  background: #07166e;
+  color: #fff;
+  border-color: #07166e;
+}
+.flt-badge {
+  background: var(--b);
+  color: #fff;
+  border-radius: 99px;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.flt-box {
+  margin-top: 8px;
+  background: var(--w2);
+  border: 1.5px solid var(--ln);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: var(--sh2);
+  max-height: 62vh;
+  overflow-y: auto;
+}
+.flt-sec-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--m);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 8px 0 5px;
+}
+.flt-sec-lbl:first-of-type { margin-top: 2px; }
+.zb {
+  position: absolute;
+  right: 12px;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 11;
+}
+.zb button, .zb a {
+  width: 40px; height: 40px;
+  border-radius: 13px;
+  border: 1.5px solid var(--ln);
+  background: var(--w);
+  color: var(--n);
+  font-size: 19px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  box-shadow: var(--sh1);
+}
+.bw {
+  position: absolute;
+  left: 12px; right: 12px; bottom: 16px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.bw > * { pointer-events: auto; }
+.ps {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+}
+.ps::-webkit-scrollbar { display: none; }
+.ps .chip { box-shadow: var(--sh1); }
+
+/* Snap Map / Google Maps Style Pins */
+.spin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #ffffff;
+  color: #07166e;
+  border: 2.5px solid #3d7cf5;
+  border-radius: 99px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(7, 22, 110, 0.32);
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.14s;
+}
+.spin:after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -7px;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #3d7cf5;
+}
+.spin.sel {
+  background: #07166e;
+  color: #ffffff;
+  border-color: #fdb813;
+  transform: translate(-50%, -104%) scale(1.12);
+  z-index: 6;
+  box-shadow: 0 0 0 6px rgba(61, 124, 245, 0.28), 0 6px 16px rgba(7, 22, 110, 0.45);
+}
+.spin.sel:after { border-top-color: #fdb813; }
+.clpin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #3d7cf5;
+  color: #fff;
+  border: 3px solid #fff;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(7, 22, 110, 0.38);
+  cursor: pointer;
+  z-index: 4;
+}
+.origin-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #ff5a36;
+  color: #fff;
+  border: 2.5px solid #fff;
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 0 0 8px rgba(255, 90, 54, 0.24), 0 4px 12px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.mcard {
+  position: relative;
+  background: var(--w2);
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--sh2);
+}
+.mcard b { font-size: 16.5px; }
+.mcard-close {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ln);
+  background: var(--w2);
+  color: var(--n);
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(7, 22, 110, 0.25);
+  z-index: 3;
+}
+.attr {
+  position: absolute;
+  left: 12px; top: 72px;
+  background: rgba(255,255,255,0.85);
+  color: #222;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Place Detail Sheet */
+.dt {
+  position: fixed;
+  inset: 0 0 calc(68px + env(safe-area-inset-bottom, 0px)) 0;
+  background: var(--bg);
+  overflow: auto;
+  z-index: 50;
+}
+.hero2 {
+  height: 220px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.big2 { font-size: 84px; }
+.rb {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: 16px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: #3d7cf5;
+  font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+.rb.r { left: auto; right: 16px; }
+.dc {
+  background: var(--bg);
+  border-radius: 26px 26px 0 0;
+  margin-top: -24px;
+  position: relative;
+  padding: 20px 18px 34px;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.bn {
+  display: flex;
+  gap: 14px;
+  background: var(--pl);
+  border: 2px solid var(--ln);
+  border-radius: 22px;
+  padding: 16px;
+}
+.bn i { width: 6px; border-radius: 4px; background: var(--gd); flex: none; }
+.bn b { font-size: 20px; }
+.info {
+  background: var(--w);
+  border: 1.5px solid var(--ln);
+  border-radius: 22px;
+  margin: 14px 0;
+}
+.ir {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 16px;
+  border-top: 1.5px solid var(--ln);
+}
+.ir:first-child { border-top: 0; }
+.it {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  background: var(--pl);
+  color: var(--b);
+  display: flex; align-items: center; justify-content: center;
+  flex: none;
+}
+.bb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.bb > * { flex: 1 1 140px; text-decoration: none; }
+
+/* Loyalty, Reviews, ID, Settings & Modals */
+.box {
+  background: var(--w);
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: var(--sh1);
+}
+.stamps { display: flex; gap: 8px; margin: 10px 0 12px; }
+.st { width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--m); }
+.st.on { background: var(--gd); border: 2px solid var(--gd); }
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--ln);
+  border-radius: 14px;
+  background: var(--w);
+  color: var(--n);
+  font: inherit;
+  margin-bottom: 10px;
+}
+.stars button { border: 0; background: none; font-size: 28px; color: var(--ln); padding: 0 3px; }
+.stars button.on { color: var(--gd); }
+.bar { height: 10px; background: var(--pl); border-radius: 99px; margin-top: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--b); }
+.rw {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ln);
+}
+.code { font: 700 16px ui-monospace, monospace; letter-spacing: 2px; }
+.used { opacity: 0.45; text-decoration: line-through; }
+.idimg { width: 100%; max-width: 440px; border-radius: 16px; display: block; margin: 12px 0; }
+.bad { color: var(--wn); font-size: 20px; }
+.grp { margin: 14px 0 6px; color: var(--m); font-size: 13.5px; font-weight: 700; }
+
+/* School Selector Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 16, 66, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 80;
+}
+.modal-card {
+  background: var(--w2);
+  color: var(--n);
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  max-height: 85dvh;
+  border-radius: 26px 26px 0 0;
+  padding: 20px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  box-shadow: var(--sh2);
+}
+.sch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid var(--ln);
+  border-radius: 16px;
+  margin: 8px 0;
+  background: var(--w);
+  cursor: pointer;
+}
+.sch-item.on { border-color: var(--b); background: var(--pl); }
+
+/* Notifications & Toast */
+.nd {
+  position: fixed;
+  right: 14px;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  width: min(330px, calc(100vw - 28px));
+  max-height: 60vh;
+  overflow: auto;
+  background: var(--w2);
+  color: var(--n);
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: var(--sh2);
+  z-index: 70;
+}
+.ni { padding: 10px 0; border-top: 1px solid var(--ln); }
+.ni small { display: block; color: var(--m); margin-top: 2px; }
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  background: #07166e;
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 99;
+  white-space: nowrap;
+}
+#toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="err-banner" role="alert"></div>
+<div id="root"></div>
+<div id="sheet"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script>
+// 1. Crash-Proof Storage & Global Error Handler
+var MEM_STORE = {};
+window.onerror = function(msg, src, line) {
+  var b = document.getElementById('err-banner');
+  if (b) {
+    b.style.display = 'block';
+    b.textContent = 'Notice: ' + msg + (line ? ' (line ' + line + ')' : '');
+  }
+  return false;
+};
+
+var $ = function(s) { return document.querySelector(s); };
+function ld(k, d) {
+  try {
+    var v = localStorage.getItem(k);
+    if (v != null) return JSON.parse(v);
+  } catch (e) {}
+  return Object.prototype.hasOwnProperty.call(MEM_STORE, k) ? MEM_STORE[k] : d;
+}
+function sv(k, v) {
+  MEM_STORE[k] = v;
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function today() {
+  try { return new Date().toISOString().slice(0, 10); } catch (e) { return '2026-12-15'; }
+}
+
+// 2. Inline SVG Icons & Brand Logo
+var IC = {
+  home: '<path d="M3 11l9-8 9 8v10H3zM9 21v-7h6v7"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M14 10h4M14 14h4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  pin: '<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  bell: '<path d="M6 17v-6a6 6 0 1112 0v6l2 2H4zM10 21h4"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  nav: '<path d="M3 11l18-8-8 18-2-8z"/>',
+  lines: '<path d="M4 6h16M4 12h10M4 18h14"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  eyeoff: '<path d="M3 3l18 18M10.6 6.1A10 10 0 0112 6c6 0 10 6 10 6a17 17 0 01-3.2 3.9M6.6 6.7C3.7 8.6 2 12 2 12s4 7 10 7a9.7 9.7 0 004.4-1.1M9.9 9.9a3 3 0 004.2 4.2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  school: '<path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+  ext: '<path d="M14 5h5v5M10 14L19 5M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>'
+};
+function ic(n, s) {
+  s = s || 22;
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (44 / s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>';
+}
+function logo(w) {
+  return '<svg width="' + w + '" viewBox="0 0 100 44" role="img" aria-label="STOOD" style="display:inline-block">' +
+    '<defs><clipPath id="ca"><path d="M0 5Q0 0 5 0H95Q100 0 100 5V30L0 24Z"/></clipPath>' +
+    '<clipPath id="cb"><path d="M0 24L100 30V44H0Z"/></clipPath></defs>' +
+    '<path d="M0 5Q0 0 5 0H95Q100 0 100 5V30L0 24Z" fill="#fff"/>' +
+    '<g font-family="Impact,\'Arial Narrow\',sans-serif" font-weight="800" font-size="36" text-anchor="middle">' +
+    '<text x="50" y="40" fill="#3d7cf5" clip-path="url(#ca)">STOOD</text>' +
+    '<text x="50" y="40" fill="#fff" clip-path="url(#cb)">STOOD</text></g></svg>';
+}
+
+// 3. 18 Zürich Secondary II Schools (Gymmis, KVZ, Juventus, HMS, IMS, BMS)
+var SCHOOLS = [
+  { id: 'ksh', short: 'KSH', name: 'Kantonsschule Hottingen', track: 'Gymmi / HMS / IMS', addr: 'Minervastrasse 14, 8032 Zürich', dom: '@student.ksh.ch', la: 47.3688, lo: 8.5530 },
+  { id: 'kshp', short: 'KSHP', name: 'Kantonsschule Hohe Promenade', track: 'Gymmi', addr: 'Promenadengasse 11, 8001 Zürich', dom: '@stud.eduzh.ch', la: 47.3693, lo: 8.5492 },
+  { id: 'kst', short: 'KST', name: 'Kantonsschule Stadelhofen', track: 'Gymmi', addr: 'Schanzengasse 14, 8001 Zürich', dom: '@stud.eduzh.ch', la: 47.3666, lo: 8.5495 },
+  { id: 'lg', short: 'LG Rämibühl', name: 'Literargymnasium Rämibühl', track: 'Gymmi', addr: 'Rämistrasse 56, 8001 Zürich', dom: '@stud.eduzh.ch', la: 47.3712, lo: 8.5515 },
+  { id: 'rg', short: 'RG Rämibühl', name: 'Realgymnasium Rämibühl', track: 'Gymmi', addr: 'Rämistrasse 56, 8001 Zürich', dom: '@stud.eduzh.ch', la: 47.3716, lo: 8.5522 },
+  { id: 'mng', short: 'MNG Rämibühl', name: 'MNG Rämibühl', track: 'Gymmi', addr: 'Rämistrasse 58, 8001 Zürich', dom: '@stud.eduzh.ch', la: 47.3708, lo: 8.5525 },
+  { id: 'ken', short: 'KEN', name: 'Kantonsschule Enge', track: 'Gymmi / HMS', addr: 'Steinentischstrasse 10, 8002 Zürich', dom: '@stud.eduzh.ch', la: 47.3595, lo: 8.5322 },
+  { id: 'kfr', short: 'KFR', name: 'Kantonsschule Freudenberg', track: 'Gymmi', addr: 'Gutenbergstrasse 15, 8002 Zürich', dom: '@stud.eduzh.ch', la: 47.3602, lo: 8.5315 },
+  { id: 'la', short: 'Liceo Artistico', name: 'Liceo Artistico Zürich', track: 'Gymmi', addr: 'Parkring 30, 8002 Zürich', dom: '@stud.eduzh.ch', la: 47.3662, lo: 8.5558 },
+  { id: 'kwi', short: 'KWI', name: 'Kantonsschule Wiedikon', track: 'Gymmi', addr: 'Schrennengasse 7, 8003 Zürich', dom: '@stud.eduzh.ch', la: 47.3676, lo: 8.5165 },
+  { id: 'kzn', short: 'KZN', name: 'Kantonsschule Zürich Nord', track: 'Gymmi / FMS', addr: 'Birchstrasse 107, 8050 Zürich', dom: '@stud.eduzh.ch', la: 47.4068, lo: 8.5468 },
+  { id: 'kme', short: 'KME', name: 'KME Zürich (Erwachsene)', track: 'Gymmi', addr: 'Kreuzstrasse 60, 8008 Zürich', dom: '@stud.eduzh.ch', la: 47.3812, lo: 8.5465 },
+  { id: 'kvz_limmat', short: 'KVZ Limmat', name: 'KV Zürich (Limmatstrasse)', track: 'KVZ', addr: 'Limmatstrasse 310, 8005 Zürich', dom: '@kvz-schule.ch', la: 47.3845, lo: 8.5318 },
+  { id: 'kvz_puls', short: 'KVZ Puls 5', name: 'KV Zürich (Puls 5)', track: 'KVZ', addr: 'Giessereistrasse 18, 8005 Zürich', dom: '@kvz-schule.ch', la: 47.3895, lo: 8.5188 },
+  { id: 'juventus', short: 'Juventus', name: 'Juventus Schulen (JuveCampus)', track: 'Juventus / HMS / Gymmi', addr: 'Lagerstrasse 102, 8004 Zürich', dom: '@juventus.ch', la: 47.3778, lo: 8.5335 },
+  { id: 'ims', short: 'IMS Zürich', name: 'Informatikmittelschule (IMS)', track: 'IMS (KSH / BBW)', addr: 'Minervastrasse 14, 8032 Zürich', dom: '@student.ksh.ch', la: 47.3688, lo: 8.5530 },
+  { id: 'hms', short: 'HMS Zürich', name: 'Handelsmittelschule (HMS)', track: 'HMS (KSH / KEN)', addr: 'Minervastrasse 14, 8032 Zürich', dom: '@student.ksh.ch', la: 47.3688, lo: 8.5530 },
+  { id: 'bms', short: 'BMS Zürich', name: 'Berufsmaturitätsschule Zürich', track: 'BMS', addr: 'Lagerstrasse 55, 8004 Zürich', dom: '@bms-zuerich.ch', la: 47.3782, lo: 8.5355 }
+];
+var DOMAINS = ['@student.ksh.ch', '@stud.eduzh.ch', '@kvz-schule.ch', '@juventus.ch', '@bms-zuerich.ch'];
+
+// 4. All 68 Verified Zürich Student Discounts, Mensas & Budget Lunch Spots
+// Tuple: [0:name, 1:cat, 2:detail, 3:shortPill, 4:lat, 5:lon, 6:addr, 7:info, 8:tags, 9:estPriceCHF, 10:url]
+var TY = {
+  Mensa: ['🍽️', '#dbe7ff'],
+  'Fast food': ['🍔', '#ffd9d2'],
+  Restaurant: ['🍕', '#d9f3dc']
+};
+var U_UZH = 'Student menu CHF 6.10 veg / CHF 7.50 meat (valid Legi)';
+var SB_DEAL = '2-for-1 six-inch subs in store with student ID';
+var DD_DEAL = '2-for-1 bowl or salad menu with Legi';
+var MO_DEAL = '20% off all pizzas, pasta & drinks with valid student ID (ages 13–30)';
+var MI_DEAL = '10% off in all Migros Zürich restaurants & take-aways (under 25, student ID)';
+var HI_DEAL = '20% off buffet & à la carte via Hiltl Rewards app with student ID';
+var TI_DEAL = '15% Vegi Legi discount + 5% loyalty credit';
+var ZB_DEAL = 'Mon–Fri 11:00–14:00 student lunch deal: kebab or falafel + 0.3L drink for CHF 13.00';
+var HC_DEAL = '3 discounted student burger menus (~CHF 19.90 with valid Legi)';
+var AB_DEAL = 'Fresh day-old bakery sandwiches, pizza slices & pastries from CHF 3.00';
+var TS_DEAL = 'Fresh handmade pasta boxes starting under CHF 10.00';
+
+var RAW = [
+  // Campus Mensas (7)
+  ['Mensa Lichthof Rondell', 'Mensa', U_UZH, 'Menu from CHF 6.10', 47.3745, 8.5484, 'Rämistrasse 71', 'UZH mensa in the main building. Late leftover Foifer menu is CHF 5.00.', 'mensa lunch cheap vegi pasta', 7, 'https://www.mensa.uzh.ch'],
+  ['Mensa UZH Irchel', 'Mensa', U_UZH, 'Menu from CHF 6.10', 47.3973, 8.5488, 'Winterthurerstrasse 190', 'Main mensa on the Irchel campus, open to all students.', 'mensa lunch cheap vegi pasta', 7, 'https://www.mensa.uzh.ch'],
+  ['Mensa Polyterrasse', 'Mensa', 'ETH student menu CHF 7.00 veg / CHF 8.50 meat', 'Menu from CHF 7.00', 47.3773, 8.5480, 'Leonhardstrasse 34', 'ETH main mensa with daily vegetarian, vegan, and meat menus.', 'mensa lunch cheap vegi', 8, 'https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/zentrum/mensa-polyterrasse.html'],
+  ['Rämi 59 Vegan Mensa', 'Mensa', '100% plant-based student buffet from CHF 6.90', 'Vegan menu CHF 6.90', 47.3733, 8.5504, 'Rämistrasse 59', 'Purely vegan UZH/ETH student restaurant right beside Rämibühl.', 'mensa vegan vegi lunch cheap', 7, 'https://www.mensa.uzh.ch'],
+  ['Clausiusbar ETH', 'Mensa', 'Fresh Asian wok & noodle bowls CHF 8.50–12.00', 'Wok bowls from CHF 8.50', 47.3788, 8.5476, 'Clausiusstrasse 45', 'Popular ETH student spot serving fresh Asian wok bowls and curries.', 'mensa asian wok noodles lunch cheap', 10, 'https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/zentrum/clausiusbar.html'],
+  ['Cafeteria Botanischer Garten', 'Mensa', 'UZH garden cafeteria menus from CHF 5.40', 'Menu from CHF 5.40', 47.3586, 8.5608, 'Zollikerstrasse 107', 'Quiet UZH student cafeteria inside the Botanical Garden in Seefeld.', 'mensa lunch cheap vegi coffee', 6, 'https://www.mensa.uzh.ch'],
+  ['Mensa Molki Toni-Areal', 'Mensa', 'ZHdK student menus CHF 7.50–8.50 & soup < CHF 4', 'Menu from CHF 7.50', 47.3906, 8.5122, 'Pfingstweidstrasse 96', 'Campus mensa inside Toni-Areal with budget soups and daily menus.', 'mensa lunch cheap vegi soup', 8, 'https://www.zhdk.ch/campus/verpflegung'],
+
+  // Züri Bistro — All 5 Zürich Branches (Same Mon–Fri 11:00–14:00 CHF 13 Lunch Deal)
+  ['Züri Bistro Stadelhofen', 'Fast food', ZB_DEAL, 'Lunch deal CHF 13', 47.3668, 8.5482, 'Theaterstrasse 4', 'Right at Bahnhof Stadelhofen (minutes from KSH/KSHP/KST); Mon–Fri 11:00–14:00 kebab/falafel + drink for CHF 13.', 'kebab falafel lunch cheap stadelhofen', 13, 'https://www.zueribistro.ch'],
+  ['Züri Bistro Zürich HB', 'Fast food', ZB_DEAL, 'Lunch deal CHF 13', 47.3780, 8.5401, 'ShopVille Bahnhofplatz', 'Inside Zürich HB ShopVille; Mon–Fri 11:00–14:00 kebab/falafel + drink for CHF 13.', 'kebab falafel lunch cheap hb', 13, 'https://www.zueribistro.ch'],
+  ['Züri Bistro Universitätstrasse', 'Fast food', ZB_DEAL, 'Lunch deal CHF 13', 47.3786, 8.5486, 'Universitätstrasse 43', 'Steps from ETH & UZH Zentrum; Mon–Fri 11:00–14:00 kebab/falafel + drink for CHF 13.', 'kebab falafel lunch cheap eth uzh', 13, 'https://www.zueribistro.ch'],
+  ['Züri Bistro Milchbuck', 'Fast food', ZB_DEAL, 'Lunch deal CHF 13', 47.3976, 8.5416, 'Schaffhauserstrasse 126', 'Close to UZH Irchel campus; Mon–Fri 11:00–14:00 kebab/falafel + drink for CHF 13.', 'kebab falafel lunch cheap irchel', 13, 'https://www.zueribistro.ch'],
+  ['Züri Bistro Albisriederplatz', 'Fast food', ZB_DEAL, 'Lunch deal CHF 13', 47.3782, 8.5105, 'Badenerstrasse 343', 'Kreis 4/9 location at Albisriederplatz; Mon–Fri 11:00–14:00 kebab/falafel + drink for CHF 13.', 'kebab falafel lunch cheap', 13, 'https://www.zueribistro.ch'],
+
+  // Holy Cow! — Both Zürich City Branches (3 Discounted Student Burger Menus)
+  ['Holy Cow! Zähringerstrasse', 'Fast food', HC_DEAL, 'Student menu ~CHF 19.90', 47.3731, 8.5446, 'Zähringerstrasse 28', 'Gourmet Swiss burgers and fries near Central & UZH/ETH with 3 student burger menus.', 'burger fries fast food lunch', 20, 'https://www.holycow.ch'],
+  ['Holy Cow! Löwenstrasse', 'Fast food', HC_DEAL, 'Student menu ~CHF 19.90', 47.3768, 8.5364, 'Löwenstrasse 51', 'City-center Holy Cow! near Zürich HB offering the same 3 discounted student burger menus.', 'burger fries fast food lunch hb', 20, 'https://www.holycow.ch'],
+
+  // Molino — All 3 Active Zürich Branches (20% Off Food & Drinks with Legi)
+  ['Molino Select Limmatquai', 'Restaurant', MO_DEAL, '20% off with Legi', 47.3712, 8.5438, 'Limmatquai 16', 'Classic Italian pizzeria & trattoria in Niederdorf with 20% student discount.', 'pizza pasta italian lunch dinner', 18, 'https://www.molino.ch/de/restaurants/zuerich-limmatquai/'],
+  ['Molino Stauffacher', 'Restaurant', MO_DEAL, '20% off with Legi', 47.3739, 8.5283, 'Stauffacherstrasse 31', 'Pizzeria and Italian restaurant with a sunny terrace at Stauffacher; 20% off with Legi.', 'pizza pasta italian lunch dinner', 18, 'https://www.molino.ch/de/restaurants/zuerich-stauffacher/'],
+  ['Molino Gasometer', 'Restaurant', MO_DEAL, '20% off with Legi', 47.3852, 8.5326, 'Gasometerstrasse 26', 'Kreis 5 Italian pizzeria near Limmatplatz & KVZ offering 20% off with Legi.', 'pizza pasta italian lunch dinner kvz', 18, 'https://www.molino.ch'],
+
+  // Napulé — Branch-Specific Student Combo vs. Kreis 5 Location
+  ['Napulé Zollikerstrasse', 'Restaurant', 'Branch deal (Stadelhofen/Seefeld): CHF 10 small pizza + drink or CHF 18 large combo', 'Pizza + drink CHF 10', 47.3515, 8.5712, 'Zollikerstrasse 255', 'Award-winning Neapolitan pizzeria; CHF 10 small pizza + drink student combo valid at this branch.', 'pizza italian napoli lunch cheap', 10, 'https://www.napule.ch'],
+  ['Napulé Josefstrasse', 'Restaurant', 'Authentic Neapolitan wood-fired pizzas (check locally for student offers)', 'Neapolitan pizza ~CHF 19', 47.3834, 8.5286, 'Josefstrasse 89', 'Napulé’s Kreis 5 pizzeria near Limmatplatz and KV Zürich.', 'pizza italian napoli lunch kvz', 19, 'https://www.napule.ch'],
+
+  // Äss-Bar — Both Permanent Zürich Locations (Day-Old Bakery Goods)
+  ['Äss-Bar Stadelhofen', 'Fast food', AB_DEAL, 'Bakery goods from CHF 3', 47.3665, 8.5485, 'Bahnhof Stadelhofen Basement', 'Anti-food-waste bakery in Stadelhofen passage right below KSH/KST selling fresh day-old sandwiches & pastries.', 'bakery sandwich pizza cheap stadelhofen', 6, 'https://www.aess-bar.ch'],
+  ['Äss-Bar Niederdorf', 'Fast food', AB_DEAL, 'Bakery goods from CHF 3', 47.3724, 8.5435, 'Stüssihofstatt 6', 'Niederdorf anti-food-waste bakery selling yesterday’s fresh sandwiches, focaccia, and sweets from CHF 3.', 'bakery sandwich pizza cheap', 6, 'https://www.aess-bar.ch'],
+
+  // Subway — All 6 Zürich Branches (2-for-1 Subs with Student ID)
+  ['Subway Stauffacherstrasse', 'Fast food', SB_DEAL, '2-for-1 subs', 47.3745, 8.5285, 'Stauffacherstrasse 101', 'Custom 6-inch and footlong sandwiches with 2-for-1 student offer.', 'sandwich sub wrap cheap', 11, 'https://www.subway.com/de-ch'],
+  ['Subway Sihlstrasse', 'Fast food', SB_DEAL, '2-for-1 subs', 47.3716, 8.5345, 'Sihlstrasse 99', 'Sandwich shop near Sihlporte with 2-for-1 student sub deal.', 'sandwich sub wrap cheap', 11, 'https://www.subway.com/de-ch'],
+  ['Subway Zürich HB', 'Fast food', SB_DEAL, '2-for-1 subs', 47.3786, 8.5400, 'Zürich HB, Halle Landesmuseum', 'Convenient station Subway inside Zürich HB with 2-for-1 student deal.', 'sandwich sub wrap hb cheap', 11, 'https://www.subway.com/de-ch'],
+  ['Subway Oerlikon', 'Fast food', SB_DEAL, '2-for-1 subs', 47.4108, 8.5455, 'Ohmstrasse 21', 'Subway near Oerlikon station and KZN with 2-for-1 student offer.', 'sandwich sub wrap oerlikon cheap', 11, 'https://www.subway.com/de-ch'],
+  ['Subway Langstrasse', 'Fast food', SB_DEAL, '2-for-1 subs', 47.3812, 8.5276, 'Langstrasse 191', 'Kreis 5 Subway near Limmatplatz & KVZ with 2-for-1 student sub offer.', 'sandwich sub wrap kvz cheap', 11, 'https://www.subway.com/de-ch'],
+  ['Subway Altstetten', 'Fast food', SB_DEAL, '2-for-1 subs', 47.3912, 8.4882, 'Hohlstrasse 552', 'Altstetten Subway branch with 2-for-1 student sub offer.', 'sandwich sub wrap cheap', 11, 'https://www.subway.com/de-ch'],
+
+  // Hiltl — All 3 Zürich Branches (20% Off via Hiltl Rewards App with Student ID)
+  ['Haus Hiltl', 'Restaurant', HI_DEAL, '20% off with Legi', 47.3732, 8.5368, 'Sihlstrasse 28', 'World’s oldest vegetarian restaurant; 20% off buffet & à la carte for students.', 'vegi vegan buffet lunch healthy', 18, 'https://hiltl.ch/standorte/haus-hiltl/'],
+  ['Hiltl Sihlpost', 'Restaurant', HI_DEAL, '20% off with Legi', 47.3774, 8.5352, 'Europaallee 1a', 'Vegetarian buffet and bowls right next to Zürich HB with 20% student discount.', 'vegi vegan buffet lunch hb', 17, 'https://hiltl.ch/standorte/hiltl-sihlpost/'],
+  ['Hiltl Dachterrasse', 'Restaurant', HI_DEAL, '20% off with Legi', 47.3744, 8.5382, 'Bahnhofstrasse 88', 'Rooftop vegetarian buffet above PKZ Women with 20% student discount.', 'vegi vegan buffet lunch terrace', 18, 'https://hiltl.ch/standorte/hiltl-dachterrasse/'],
+
+  // tibits — All 3 Zürich Branches (15% Vegi Legi + 5% Credit)
+  ['tibits Bistro (Opera)', 'Restaurant', TI_DEAL, '15% Vegi Legi + 5%', 47.3656, 8.5476, 'Falkenstrasse 12', 'Vegetarian & vegan buffet right behind the Opera House, minutes from KSH.', 'vegi vegan buffet lunch stadelhofen', 17, 'https://www.tibits.ch/de/restaurants/zuerich-bistro'],
+  ['tibits Seefeld', 'Restaurant', TI_DEAL, '15% Vegi Legi + 5%', 47.3618, 8.5512, 'Seefeldstrasse 2', 'Cozy Seefeld vegetarian buffet with 15% student Legi discount.', 'vegi vegan buffet lunch seefeld', 17, 'https://www.tibits.ch/de/restaurants/zuerich-seefeld'],
+  ['tibits Oerlikon', 'Restaurant', TI_DEAL, '15% Vegi Legi + 5%', 47.4105, 8.5442, 'Tramstrasse 2', 'Oerlikon vegetarian buffet next to the station with 15% Legi discount.', 'vegi vegan buffet lunch oerlikon', 17, 'https://www.tibits.ch/de/restaurants/zuerich-oerlikon'],
+
+  // Migros Restaurants — 4 Major Zürich Student Hubs (10% Off Under 25 with Student ID)
+  ['Migros Restaurant City', 'Restaurant', MI_DEAL, '10% off (under 25)', 47.3764, 8.5361, 'Löwenstrasse 35', 'Hot buffet, salad bar, and daily plates with 10% off for students under 25.', 'lunch cheap buffet vegi pasta', 12, 'https://gastro.migros.ch'],
+  ['Migros Restaurant Limmatplatz', 'Restaurant', MI_DEAL, '10% off (under 25)', 47.3857, 8.5309, 'Limmatstrasse 152', 'Budget daily menus and buffet near KVZ Limmatstrasse with 10% student discount.', 'lunch cheap buffet kvz', 12, 'https://gastro.migros.ch'],
+  ['Migros Restaurant Stadelhofen', 'Restaurant', MI_DEAL, '10% off (under 25)', 47.3668, 8.5470, 'Falkenstrasse 19/21', 'Quick lunch spot right at Bahnhof Stadelhofen, ideal for KSH/KSHP/KST students.', 'lunch cheap buffet stadelhofen', 12, 'https://gastro.migros.ch'],
+  ['Migros Restaurant Oerlikon', 'Restaurant', MI_DEAL, '10% off (under 25)', 47.4123, 8.5437, 'Hofwiesenstrasse 350', 'Large Migros restaurant near KZN and Oerlikon station with 10% off under 25.', 'lunch cheap buffet oerlikon', 12, 'https://gastro.migros.ch'],
+
+  // dean&david — All 3 Zürich Branches (2-for-1 with Legi)
+  ['dean&david Bleicherweg', 'Fast food', DD_DEAL, '2-for-1 with Legi', 47.3673, 8.5355, 'Bleicherweg 19', 'Fresh salads, warm bowls, wraps, and curries with 2-for-1 student deal.', 'salad bowl wrap curry vegi', 14, 'https://deananddavid.ch'],
+  ['dean&david Bahnhofstrasse', 'Fast food', DD_DEAL, '2-for-1 with Legi', 47.3765, 8.5393, 'Bahnhofstrasse 7', 'Salads, bowls, and curries steps from Zürich HB with 2-for-1 Legi deal.', 'salad bowl wrap curry vegi', 14, 'https://deananddavid.ch'],
+  ['dean&david Europaallee', 'Fast food', DD_DEAL, '2-for-1 with Legi', 47.3779, 8.5348, 'Europaallee 15', 'Fresh salads, bowls, and wraps right next to Zürich HB & Juventus with 2-for-1 Legi deal.', 'salad bowl wrap curry vegi hb', 14, 'https://deananddavid.ch'],
+
+  // Tschingg — All 4 Zürich Pasta Branches (Under CHF 10)
+  ['Tschingg Oberdorfstrasse', 'Fast food', TS_DEAL, 'Pasta from CHF 9.50', 47.3692, 8.5448, 'Oberdorfstrasse 10', 'Quick fresh pasta-to-go in Niederdorf right down the hill from KSH.', 'pasta italian lunch cheap', 10, 'https://www.tschingg.ch'],
+  ['Tschingg Limmatstrasse', 'Fast food', TS_DEAL, 'Pasta from CHF 9.50', 47.3845, 8.5315, 'Limmatstrasse 119', 'Fast fresh pasta boxes near Limmatplatz and KV Zürich.', 'pasta italian lunch cheap kvz', 10, 'https://www.tschingg.ch'],
+  ['Tschingg Lutherstrasse', 'Fast food', TS_DEAL, 'Pasta from CHF 9.50', 47.3748, 8.5276, 'Lutherstrasse 34', 'Fresh pasta take-away near Stauffacher for under CHF 10.', 'pasta italian lunch cheap', 10, 'https://www.tschingg.ch'],
+  ['Tschingg Schaffhauserstrasse', 'Fast food', TS_DEAL, 'Pasta from CHF 9.50', 47.4092, 8.5462, 'Schaffhauserstrasse 358', 'Fresh pasta take-away in Oerlikon near KZN.', 'pasta italian lunch cheap oerlikon', 10, 'https://www.tschingg.ch'],
+
+  // La Taquería — Both Zürich Branches
+  ['La Taquería Badenerstrasse', 'Fast food', 'Authentic street tacos from CHF 6.90 each', 'Tacos from CHF 6.90', 47.3749, 8.5255, 'Badenerstrasse 123', 'Authentic Mexican corn-tortilla tacos; grab 2 tacos for ~CHF 14.', 'tacos mexican burrito cheap', 14, 'https://www.lataqueria.ch'],
+  ['La Taquería Altstetten', 'Fast food', 'Authentic street tacos from CHF 6.90 each', 'Tacos from CHF 6.90', 47.3892, 8.4895, 'Badenerstrasse 696', 'La Taquería’s Altstetten cantina serving street tacos from CHF 6.90.', 'tacos mexican burrito cheap', 14, 'https://www.lataqueria.ch'],
+
+  // Other Verified Student Deals & Top Zürich Budget Eats (22)
+  ['Cartel Crazy Burrito Shack', 'Fast food', 'Free Coke or Coke Zero with every burrito (valid Legi)', 'Free drink with burrito', 47.3779, 8.5295, 'Militärstrasse 14', 'Loaded Mission-style burritos and bowls in Kreis 4 near Juventus/BMS.', 'burrito tacos mexican wrap', 17, 'https://www.cartelburrito.ch'],
+  ['Hungry Duck', 'Restaurant', 'CHF 3.00 student discount on the Asian lunch buffet', 'CHF 3 off lunch buffet', 47.3742, 8.5262, 'Badenerstrasse 120', 'All-you-can-eat Asian lunch buffet near Stauffacher with CHF 3 student discount.', 'asian buffet sushi noodles lunch', 18, 'https://www.hungryduck.ch'],
+  ['all about crêpe', 'Fast food', 'CHF 18.00 student savory + sweet crêpe & drink lunch menu', 'Student menu CHF 18', 47.3724, 8.5432, 'Niederdorfstrasse 40', 'Fresh Breton galettes and sweet crêpes in Niederdorf with student lunch combo.', 'crepe french lunch sweet', 18, 'https://www.allaboutcrepe.ch'],
+  ['The Yard', 'Restaurant', '10% off weekday lunch menus with student ID', '10% off weekday lunch', 47.3755, 8.5298, 'Kanzleistrasse 56', 'Neighborhood bistro in Kreis 4 offering 10% student discount at lunch.', 'lunch burger bowl bistro', 19, 'https://www.theyard.ch'],
+  ['Buckhuser Intermezzo', 'Restaurant', '50% off remaining lunch buffet after 13:00 + free coffee/soft drink before 11:45', '50% off after 13:00', 47.3912, 8.4885, 'Buckhauserstrasse 24', 'Huge late-lunch discount in Altstetten: half-price buffet after 13:00.', 'buffet lunch cheap late', 12, 'https://www.buckhuser.ch'],
+  ['MARU Café & Matcha', 'Fast food', '15% afternoon student discount on matcha, coffee & cakes', '15% student discount', 47.3784, 8.5282, 'Rolandstrasse 18', 'Specialty matcha and Japanese pastries near Langstrasse with 15% student deal.', 'coffee matcha cake cafe', 9, 'https://www.maruzurich.ch'],
+  ['Flour & Water (Bridge)', 'Fast food', 'Roman pizza al taglio slices & lunch combo ~CHF 11–14', 'Pizza slices ~CHF 12', 47.3782, 8.5326, 'Europaallee 22', 'Crispy Roman sourdough pizza slices inside Bridge food market at Europaallee.', 'pizza italian slice lunch cheap', 12, 'https://www.bridgezurich.ch'],
+  ['Piadina Bar', 'Fast food', 'Freshly griddled Italian piadinas starting at CHF 10.50', 'Piadina from CHF 10.50', 47.3718, 8.5435, 'Niederdorfstrasse 3', 'Crispy Italian flatbread sandwiches filled with mozzarella, prosciutto, or grilled veg.', 'piadina italian sandwich pizza cheap', 11, 'https://www.piadinabar.ch'],
+  ['Il Pentagramma', 'Fast food', 'Giant stuffed Italian panini & focaccia from CHF 10.50', 'Panini from CHF 10.50', 47.3822, 8.5318, 'Josefstrasse 28', 'Legendary Italian deli near HB & KVZ making huge fresh panini at student prices.', 'panini sandwich italian cheap', 11, 'https://www.ilpentagramma.ch'],
+  ['Palestine Grill', 'Fast food', 'Homemade falafel, hummus & sabich pitas from CHF 11.50', 'Falafel from CHF 11.50', 47.3762, 8.5268, 'Langstrasse 92', 'Generous Levantine falafel, shawarma, and sabich wraps at budget prices.', 'falafel kebab wrap vegi cheap', 12, 'https://www.palestinegrill.ch'],
+  ['Tacos Plaza', 'Fast food', '3 street tacos lunch combo for CHF 18.50', '3 Tacos CHF 18.50', 47.3765, 8.5292, 'Stauffacherstrasse 60', 'Popular Kreis 4 taqueria with birria, al pastor, and vegan tacos.', 'tacos mexican burrito', 19, 'https://www.tacosplaza.ch'],
+  ['Putput Japanese Kitchen', 'Fast food', 'Japanese donburi bowls & katsu curry CHF 11.50–15.50', 'Bowls from CHF 11.50', 47.3815, 8.5325, 'Josefstrasse 15', 'Fast, affordable Japanese rice bowls and curry near Zürich HB.', 'asian japanese curry bowl cheap', 14, 'https://www.putput.ch'],
+  ['Tadka Indian Restaurant', 'Restaurant', 'All-you-can-eat weekday Indian lunch buffet for CHF 19.50', 'Lunch buffet CHF 19.50', 47.3832, 8.5312, 'Limmatstrasse 73', 'Hearty North Indian lunch buffet with naan, curries, and veggie options.', 'indian curry buffet lunch vegi', 20, 'https://www.tadka.ch'],
+  ['Tamarind Garden', 'Restaurant', 'Weekday Indian lunch buffet for CHF 19.95', 'Lunch buffet CHF 19.95', 47.3752, 8.5248, 'Badenerstrasse 134', 'Spacious Indian restaurant near Lochergut with an all-you-can-eat lunch buffet.', 'indian curry buffet lunch', 20, 'https://www.tamarindgarden.ch'],
+  ['Orient Catering', 'Fast food', 'Homemade vegan mezze & falafel lunch boxes near ETH/UZH (~CHF 11)', 'Mezze box ~CHF 11', 47.3778, 8.5468, 'Universitätstrasse 17', 'Beloved student lunch window serving generous vegan mezze and falafel plates.', 'vegan vegi falafel lunch cheap', 11, 'https://www.orientcatering.ch'],
+  ['Edy’s Berlin Kebab', 'Fast food', 'Berlin-style gemüse kebab & dürüm for CHF 13.50', 'Berlin Kebab CHF 13.50', 47.3774, 8.5288, 'Langstrasse 113', 'Loaded Berlin-style döner with grilled vegetables and fresh herbs.', 'kebab wrap lunch cheap', 14, 'https://www.edysberlinkebab.ch'],
+  ['Alpenkiez Oerlikon', 'Fast food', 'Crispy veggie & chicken kebab pitas from CHF 12.00', 'Kebab from CHF 12.00', 47.4102, 8.5448, 'Franklinstrasse 14', 'Top-rated Oerlikon kebab spot near KZN with veggie and halloumi options.', 'kebab wrap vegi oerlikon cheap', 12, 'https://www.alpenkiez.ch'],
+  ['Al Mouchtar', 'Fast food', 'Lebanese chicken & falafel shawarma wraps around CHF 10.00', 'Shawarma ~CHF 10', 47.3785, 8.5365, 'Zollstrasse 10', 'Quick, budget-friendly Lebanese wraps steps from Zürich HB.', 'kebab shawarma falafel wrap cheap', 10, 'https://www.almouchtar.ch'],
+  ['Vegitat Çiğköfte', 'Fast food', '100% vegan spiced bulgur wraps from CHF 9.50', 'Vegan wrap CHF 9.50', 47.3758, 8.5274, 'Langstrasse 84', 'Fast, healthy vegan çiğköfte wraps with pomegranate glaze and fresh mint.', 'vegan vegi wrap cheap', 10, 'https://www.vegitat.ch'],
+  ['San San Onigiri', 'Fast food', 'Handmade Japanese stuffed rice balls from CHF 6.50', 'Onigiri from CHF 6.50', 47.3769, 8.5442, 'Seilergraben 53', 'Quick Japanese onigiri right next to Central and the Polybahn.', 'asian japanese rice cheap snack', 8, 'https://www.sansan.ch'],
+  ['Thai Hunters', 'Fast food', 'Authentic Thai street food curries & pad thai from CHF 16.50', 'Thai lunch from CHF 16.50', 47.3738, 8.5242, 'Badenerstrasse 156', 'Fragrant Thai curries and noodle dishes near Lochergut.', 'asian thai noodles curry lunch', 17, 'https://www.thaihunters.ch'],
+  ['Lai Siam', 'Restaurant', 'Generous Thai lunch plates CHF 18.00–22.00', 'Thai lunch ~CHF 19', 47.3682, 8.5545, 'Asylstrasse 72', 'Neighborhood Thai restaurant right in Hottingen, a 2-minute walk from KSH.', 'asian thai curry lunch ksh', 19, 'https://www.laisiam.ch'],
+  ['Bibim Shack', 'Fast food', 'Korean bibimbap bowls & fried chicken from CHF 17.50', 'Bibimbap from CHF 17.50', 47.3862, 8.5322, 'Limmatstrasse 185', 'Fresh Korean rice bowls near Limmatplatz and KV Zürich.', 'asian korean bowl lunch kvz', 18, 'https://www.bibimshack.ch'],
+  ['Sternen Grill', 'Fast food', 'Iconic Bellevue St. Galler bratwurst & Bürli (~CHF 9.50)', 'Bratwurst ~CHF 9.50', 47.3669, 8.5453, 'Theaterstrasse 22', 'Zürich’s famous Bellevue grill stand for a fast bratwurst and crispy roll.', 'grill bratwurst cheap bellevue', 10, 'https://www.sternengrill.ch'],
+  ['Bäckerei Hug Stadelhofen', 'Fast food', 'Fresh sandwiches, Wähen & student coffee deals (~CHF 8.50)', 'Lunch combo ~CHF 8.50', 47.3665, 8.5482, 'Stadelhoferstrasse 26', 'Quick bakery lunch right at Stadelhofen station for KSH/KSHP/KST students.', 'bakery sandwich coffee cheap', 9, 'https://www.baeckereihug.ch'],
+  ['Yooji’s Bellevue', 'Restaurant', 'Sushi kaiten & poke bowls with student lunch combos (~CHF 19)', 'Sushi & bowls ~CHF 19', 47.3662, 8.5462, 'Theaterstrasse 16', 'Fresh sushi and poke bowls right by Bellevue and Stadelhofen.', 'asian sushi bowl lunch', 19, 'https://www.yoojis.com']
+];
+
+var PLACES = RAW.map(function(r) {
+  return {
+    n: r[0],
+    t: r[1],
+    d: r[2],
+    s: r[3],
+    la: r[4],
+    lo: r[5],
+    a: r[6],
+    i: r[7],
+    tags: r[8],
+    pr: r[9],
+    u: r[10],
+    e: TY[r[1]][0],
+    c: TY[r[1]][1]
+  };
+});
+
+var LV = [['Rookie', 0], ['Regular', 50], ['Foodie', 150], ['Insider', 300], ['Legend', 600]];
+var RW = [['Free drink', 50], ['Free side', 80], ['15% off order', 120], ['Free meal', 250]];
+var BAD_IMG = /photoshop|gimp|canva|snapseed|lightroom|picsart|pixlr|facetune|photopea|paint\.net|affinity photo|fotor|pixelmator|stEvt:action="(saved|derived|converted)"/i;
+
+// 5. App State
+var user = ld('stood_user', null);
+var scr = user && ld('stood_sess', false) ? 'back' : 'splash';
+var tab = 'home';
+var q = '';
+var chip = 'near';
+var homeChip = 'near';
+var priceChip = 'all';
+var mapFilterOpen = false;
+var mapDismissed = false;
+var sel = null;
+var sh = null;
+var rs = 0;
+var rt = '';
+var mz = 14;
+var mc = [47.3688, 8.5530];
+var mvd = false;
+var dr = null;
+
+var pts = ld('stood_pts', 0);
+var life = ld('stood_life', 0);
+var vs = ld('stood_vs', []);
+var ci = ld('stood_ci', {});
+var rv = ld('stood_rv', {});
+var idv = ld('stood_idv', null);
+var set = ld('stood_set', { unit: 'km', size: 'm', school: 'ksh', map: 'light', lang: 'en' });
+if (!set.school) set.school = 'ksh';
+if (!set.map) set.map = 'light';
+if (!set.lang) set.lang = /^de/i.test(navigator.language || '') ? 'de' : 'en';
+var fav = ld('stood_fav', {});
+var rq = false;
+var me = null;
+var ntf = ld('stood_ntf', []);
+var nopen = false;
+var fj = -1;
+
+// 6. Geometry, School & Smart Search Helpers
+function curSchool() {
+  for (var i = 0; i < SCHOOLS.length; i++) {
+    if (SCHOOLS[i].id === set.school) return SCHOOLS[i];
+  }
+  return SCHOOLS[0];
+}
+function originPos() {
+  if (me) return me;
+  var s = curSchool();
+  return [s.la, s.lo];
+}
+function originLabel() {
+  return me ? (set.lang === 'de' ? 'deinem Standort' : 'your location') : curSchool().name;
+}
+function km(a, b, c, d) {
+  var r = Math.PI / 180;
+  return 6371 * Math.hypot((d - b) * r * Math.cos((a + c) / 2 * r), (c - a) * r);
+}
+function dk(p) {
+  var f = originPos();
+  return km(f[0], f[1], p.la, p.lo);
+}
+function dd(p) {
+  return dk(p).toFixed(1) + ' km';
+}
+function walkMins(p) {
+  return Math.max(1, Math.round(dk(p) * 12));
+}
+function first() {
+  return user && user.name ? user.name.split(' ')[0] : 'Student';
+}
+function lvl() {
+  var k = 0;
+  LV.forEach(function(l, j) { if (life >= l[1]) k = j; });
+  return k;
+}
+function rate(i) {
+  return rv[i] ? '★ ' + rv[i].s + '.0' : 'No reviews yet';
+}
+function toast(m) {
+  var t = $('#toast');
+  if (!t) return;
+  t.textContent = tx(m);
+  t.classList.add('on');
+  clearTimeout(t._t);
+  t._t = setTimeout(function() { t.classList.remove('on'); }, 2000);
+}
+function tap(b, fn) {
+  if (b._t) {
+    clearTimeout(b._t);
+    b._t = 0;
+    fn();
+    return;
+  }
+  b._o = b.textContent;
+  b.textContent = tx('Tap again to confirm');
+  b.classList.add('warn');
+  b._t = setTimeout(function() {
+    b._t = 0;
+    b.textContent = b._o;
+    b.classList.remove('warn');
+  }, 3000);
+}
+
+// Synonym-Expanded Food & Deal Search + Price Filter
+var SYNONYMS = {
+  pizza: ['pizza', 'pizzeria', 'napoli', 'margherita', 'slice', 'piadina', 'italian'],
+  pasta: ['pasta', 'spaghetti', 'penne', 'italian', 'tschingg', 'molino'],
+  burger: ['burger', 'burgers', 'holy cow', 'fries'],
+  tacos: ['tacos', 'taco', 'burrito', 'mexican', 'cartel', 'taqueria'],
+  burrito: ['burrito', 'tacos', 'mexican', 'cartel'],
+  kebab: ['kebab', 'döner', 'doner', 'shawarma', 'falafel', 'wrap', 'dürüm'],
+  vegi: ['vegi', 'vegetarian', 'vegan', 'plant', 'hiltl', 'tibits', 'falafel', 'salad'],
+  vegetarian: ['vegi', 'vegetarian', 'vegan', 'hiltl', 'tibits', 'falafel', 'salad'],
+  vegan: ['vegan', 'vegi', 'plant', 'hiltl', 'tibits', 'vegitat', 'orient'],
+  asian: ['asian', 'wok', 'sushi', 'thai', 'indian', 'curry', 'korean', 'japanese', 'onigiri', 'bibimbap', 'noodles'],
+  sushi: ['sushi', 'japanese', 'onigiri', 'yooji', 'hungry duck'],
+  indian: ['indian', 'curry', 'tadka', 'tamarind', 'naan'],
+  sandwich: ['sandwich', 'sub', 'panini', 'piadina', 'bakery', 'wrap'],
+  coffee: ['coffee', 'matcha', 'cake', 'cafe', 'bakery'],
+  cheap: ['cheap', 'mensa', 'under 10', 'budget', 'foifer', '2-for-1']
+};
+var QUICK_PILLS = [
+  ['pizza', '🍕 Pizza'],
+  ['burger', '🍔 Burgers'],
+  ['tacos', '🌮 Tacos & Wraps'],
+  ['vegi', '🥗 Vegi'],
+  ['asian', '🍜 Asian'],
+  ['under 15', '💸 Under CHF 15']
+];
+var PRICE_TIERS = [
+  ['all', 'All prices'],
+  ['u10', 'Under CHF 10'],
+  ['10_15', 'CHF 10–15'],
+  ['15_20', 'CHF 15–20'],
+  ['20p', 'CHF 20+']
+];
+
+function matchPrice(p, prTier) {
+  if (!prTier || prTier === 'all') return true;
+  if (prTier === 'u10') return p.pr <= 10;
+  if (prTier === '10_15') return p.pr > 10 && p.pr <= 15;
+  if (prTier === '15_20') return p.pr > 15 && p.pr <= 20;
+  if (prTier === '20p') return p.pr > 20;
+  return true;
+}
+
+function searchScore(p, rawQ) {
+  var s = (rawQ || '').toLowerCase().trim();
+  if (!s) return 1;
+  var underM = s.match(/(?:under|max|<|bis)\s*(\d+)/);
+  if (underM) {
+    var lim = parseInt(underM[1], 10);
+    return p.pr <= lim ? (25 - p.pr) : 0;
+  }
+  var hayName = p.n.toLowerCase();
+  var hayTags = (p.tags + ' ' + p.t + ' ' + p.s).toLowerCase();
+  var hayAll = (hayName + ' ' + hayTags + ' ' + p.d + ' ' + p.a + ' ' + p.i).toLowerCase();
+
+  if (hayName.indexOf(s) !== -1) return 100;
+  if (hayTags.indexOf(s) !== -1) return 80;
+  if (hayAll.indexOf(s) !== -1) return 60;
+
+  var terms = SYNONYMS[s] || [s];
+  var best = 0;
+  for (var i = 0; i < terms.length; i++) {
+    var t = terms[i];
+    if (hayName.indexOf(t) !== -1) best = Math.max(best, 75);
+    else if (hayTags.indexOf(t) !== -1) best = Math.max(best, 65);
+    else if (hayAll.indexOf(t) !== -1) best = Math.max(best, 45);
+  }
+  return best;
+}
+
+function items(s, c, prTier) {
+  var pr = prTier !== undefined ? prTier : priceChip;
+  var scored = [];
+  for (var i = 0; i < PLACES.length; i++) {
+    var p = PLACES[i];
+    var catOk =
+      c === 'saved' ? !!fav[i] :
+      c === 'mensa' ? p.t === 'Mensa' :
+      c === 'fast' ? p.t === 'Fast food' :
+      c === 'rest' ? p.t === 'Restaurant' :
+      c === 'ben' ? /%|2-for-1|CHF|discount|Free/i.test(p.s) :
+      true;
+    if (!catOk || !matchPrice(p, pr)) continue;
+    var sc = searchScore(p, s);
+    if (sc > 0) scored.push({ idx: i, sc: sc, dist: dk(p) });
+  }
+  scored.sort(function(a, b) {
+    if (s && s.trim() && b.sc !== a.sc) return b.sc - a.sc;
+    return a.dist - b.dist;
+  });
+  return scored.map(function(x) { return x.idx; });
+}
+
+// 7. Auth & Demo Login
+function nameFrom(t) {
+  t = (t || '').trim().replace(/[._+]+/g, ' ').trim();
+  return t ? t[0].toUpperCase() + t.slice(1) : '';
+}
+function nmHint() {
+  var n = $('#nm'), e = $('#se');
+  if (n && e) {
+    var v = nameFrom(e.value);
+    n.textContent = v ? tx('Your name: ') + v : '';
+  }
+}
+function em(i, d, a) {
+  var curDom = curSchool().dom;
+  return '<div class="em"><input class="in" id="' + i + '" placeholder="Email" autocomplete="' + a + '" autocapitalize="none" inputmode="email" oninput="nmHint()">' +
+    '<select class="dm" id="' + d + '" aria-label="Email domain">' +
+    DOMAINS.map(function(dm) {
+      return '<option' + (dm === curDom ? ' selected' : '') + '>' + dm + '</option>';
+    }).join('') +
+    '</select></div>';
+}
+async function hx(s) {
+  try {
+    if (window.crypto && crypto.subtle) {
+      var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+      return Array.from(new Uint8Array(b)).map(function(x) { return x.toString(16).padStart(2, '0'); }).join('');
+    }
+  } catch (e) {}
+  var h = 5381;
+  for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return 'x' + h;
+}
+async function signup() {
+  var raw = ($('#se').value || '').trim();
+  var n = nameFrom(raw);
+  var l = raw.toLowerCase();
+  var e = l + $('#sd').value;
+  var p = $('#sp').value || '';
+  var er = function(m) { $('#er').textContent = tx(m); };
+  if (!n || !l || !p) return er('Fill in all fields.');
+  if (!/^[a-z0-9._+-]+$/.test(l)) return er('Enter only the part before @.');
+  if (p.length < 6) return er('Password needs 6 or more characters.');
+  if (p !== $('#sc').value) return er('Passwords do not match.');
+  user = { name: n, email: e, h: await hx(p) };
+  sv('stood_user', user);
+  sv('stood_sess', true);
+  note('Welcome to STOOD! Your account is ready.');
+  go('welcome');
+}
+async function login() {
+  var er = function(m) { $('#er').textContent = tx(m); };
+  var e = ($('#e').value || '').trim().toLowerCase() + $('#d').value;
+  if (!user) return er('No account on this device yet. Use Demo Preview or Create account.');
+  if (user.email !== e || user.h !== await hx($('#p').value || '')) return er('Wrong email or password.');
+  sv('stood_sess', true);
+  go('back');
+}
+function demoLogin() {
+  var s = curSchool();
+  if (!user) {
+    user = { name: 'Alex Zürich', email: 'alex.student' + s.dom, h: 'demo' };
+    sv('stood_user', user);
+  }
+  sv('stood_sess', true);
+  mc = [s.la, s.lo];
+  scr = 'app';
+  tab = 'home';
+  render();
+  toast('Demo mode active (' + s.short + ')');
+}
+function logout() {
+  sv('stood_sess', false);
+  go('splash');
+}
+function eraseAll() {
+  MEM_STORE = {};
+  try { localStorage.clear(); } catch (e) {}
+  ntf = [];
+  user = null;
+  pts = life = 0;
+  vs = [];
+  ci = {};
+  rv = {};
+  idv = null;
+  fav = {};
+  set = { unit: 'km', size: 'm', school: 'ksh', map: 'light', lang: 'en' };
+  document.documentElement.removeAttribute('data-theme');
+  go('splash');
+}
+
+// 8. Screens & Components
+var S = {
+  splash: function() {
+    return '<div class="au" style="background:linear-gradient(180deg,#4a8bf7 0%,#1243c7 100%);color:#fff;justify-content:space-between;padding:24px 20px 30px;text-align:center">' +
+      '<div></div>' +
+      '<div>' + logo(230) +
+      '<h2 style="font-size:26px;margin:24px 0 8px;line-height:1.2">Made for Zürich students,<br>priced for students</h2>' +
+      '<p style="opacity:.9;max-width:360px;margin:0 auto">' + PLACES.length + ' student discounts, mensas &amp; cheap lunch spots across Zürich.</p></div>' +
+      '<div style="max-width:420px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px">' +
+      '<button class="bt wh" onclick="demoLogin()">Demo Preview (Skip Login)</button>' +
+      '<button class="bt ghost" onclick="go(\'signup\')">Create student account</button>' +
+      '<p style="margin:6px 0 0"><a onclick="go(\'login\')" style="color:#fff;text-decoration:underline">I already have an account</a></p>' +
+      '</div></div>';
+  },
+  login: function() {
+    return '<div class="au"><div class="hero">' + logo(145) + '</div><div class="shx">' +
+      '<h1>Welcome to STOOD</h1><p class="sub">Find places, discover benefits, and enjoy your student experience.</p>' +
+      em('e', 'd', 'username') +
+      '<div class="pw"><input class="in" id="p" type="password" placeholder="Password" autocomplete="current-password"><button class="ey" onclick="eye(\'p\')" aria-label="Show password">' + ic('eye') + '</button></div>' +
+      '<p class="er" id="er"></p>' +
+      '<button class="bt" onclick="login()">Log in</button>' +
+      '<button class="bt sec" style="margin-top:10px" onclick="demoLogin()">Demo Preview (Skip Login)</button>' +
+      '<p class="ft">Don\'t have an account? <a onclick="go(\'signup\')">Create account</a></p></div></div>';
+  },
+  signup: function() {
+    return '<div class="au"><div class="hero">' + logo(145) + '</div><div class="shx">' +
+      '<h1>Create your account</h1><p class="sub">Join STOOD with your Zürich school email.</p>' +
+      em('se', 'sd', 'username') +
+      '<p class="mt" id="nm" style="margin:-4px 0 10px;text-align:center;min-height:20px"></p>' +
+      '<div class="pw"><input class="in" id="sp" type="password" placeholder="Password" autocomplete="new-password"><button class="ey" onclick="eye(\'sp\')" aria-label="Show password">' + ic('eye') + '</button></div>' +
+      '<div class="pw"><input class="in" id="sc" type="password" placeholder="Confirm password" autocomplete="new-password"><button class="ey" onclick="eye(\'sc\')" aria-label="Show password">' + ic('eye') + '</button></div>' +
+      '<p class="er" id="er"></p>' +
+      '<button class="bt" onclick="signup()">Create account</button>' +
+      '<p class="ft">Already have an account? <a onclick="go(\'login\')">Log in</a></p></div></div>';
+  },
+  welcome: function() {
+    return '<div class="au"><div class="hero">' + logo(145) + '</div><div class="shx" style="text-align:center">' +
+      '<div class="bigc"><div class="dk">✓</div></div><h1>Welcome to STOOD!</h1>' +
+      '<p class="sub">Your account was created successfully. Discover ' + PLACES.length + ' Zürich student deals, mensas, and rewards.</p>' +
+      '<button class="bt" style="margin-top:auto" onclick="enter()">Start exploring</button></div></div>';
+  },
+  back: function() {
+    return '<div class="au"><div class="hero">' + logo(145) + '</div><div class="shx" style="text-align:center">' +
+      '<div class="bigc"><div class="dk">' + ic('user', 46) + '</div></div>' +
+      '<h1>Great to see you again, ' + esc(first()) + '!</h1>' +
+      '<p class="sub">Keep discovering places, benefits, and rewards around ' + esc(curSchool().short) + '.</p>' +
+      '<button class="bt" style="margin-top:auto" onclick="enter()">Continue</button></div></div>';
+  },
+  app: function() {
+    var s = curSchool();
+    var navItems = [
+      ['home', 'Home', 'home'],
+      ['map', 'Map', 'map'],
+      ['pts', 'Points', 'star'],
+      ['id', 'ID', 'id'],
+      ['me', 'Profile', 'user']
+    ];
+    return '<div class="ah">' +
+      '<div class="mk-wrap"><span class="mk">S</span>' +
+      '<button class="sch-pill" onclick="openSchoolModal()" aria-label="Select your Zürich school">🎓 ' + esc(s.short) + ' ▾</button></div>' +
+      '<div class="hr"><button class="bell" onclick="bellT()" aria-label="Notifications">' + ic('bell', 21) + (ntf.some(function(n) { return !n.r; }) ? '<i class="dot"></i>' : '') + '</button>' +
+      '<span class="av" onclick="tab=\'me\';render()" title="Profile">' + esc((first()[0] || 'S').toUpperCase()) + '</span></div></div>' +
+      '<div id="nd"></div><main id="pg"></main>' +
+      '<nav>' + navItems.map(function(t) {
+        return '<button class="' + (tab === t[0] ? 'on' : '') + '" onclick="tab=\'' + t[0] + '\';sh=null;sheet();render()"><span class="ic">' + ic(t[2], 21) + '</span>' + t[1] + '</button>';
+      }).join('') + '</nav>';
+  }
+};
+
+function card(i) {
+  var p = PLACES[i];
+  return '<div class="plc" onclick="open_(' + i + ')">' +
+    '<span class="ph" style="background:' + p.c + '">' + p.e + '</span>' +
+    '<div class="inf"><b>' + esc(p.n) + '</b>' +
+    '<div class="meta-ln"><span>' + ic('pin', 14) + ' ' + dd(p) + ' (~' + walkMins(p) + ' min)</span><span>· ' + esc(p.a) + '</span></div>' +
+    '<div class="card-meta-row">' +
+    '<span class="pl">' + esc(p.s) + '</span>' +
+    '<span class="pr-pill">~CHF ' + p.pr + '</span>' +
+    '<a class="wlink" href="' + esc(p.u) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Visit ' + esc(p.n) + ' website">' + ic('ext', 13) + ' Website</a>' +
+    '</div></div>' +
+    '<button class="hb" onclick="event.stopPropagation();fv(' + i + ')" aria-label="Save place">' + (fav[i] ? '♥' : '♡') + '</button>' +
+    '<span class="ch">›</span></div>';
+}
+
+function quickPillsHTML(ctx) {
+  return QUICK_PILLS.map(function(p) {
+    var on = q.toLowerCase().trim() === p[0];
+    return '<button class="qpill' + (on ? ' on' : '') + '" onclick="toggleQuick(\'' + p[0] + '\',\'' + ctx + '\')">' + p[1] + '</button>';
+  }).join('');
+}
+
+function priceFilterHTML(ctx) {
+  return PRICE_TIERS.map(function(t) {
+    return '<button class="chip' + (priceChip === t[0] ? ' pr-on' : '') + '" onclick="setPriceChip(\'' + t[0] + '\',\'' + ctx + '\')">' + t[1] + '</button>';
+  }).join('');
+}
+
+function homeCatsHTML() {
+  var cats = [
+    ['near', 'All (' + PLACES.length + ')'],
+    ['rest', 'Restaurants'],
+    ['fast', 'Quick bites'],
+    ['mensa', 'Mensas'],
+    ['ben', 'Student Deals'],
+    ['saved', 'Saved']
+  ];
+  return cats.map(function(c) {
+    return '<button class="chip' + (homeChip === c[0] ? ' on' : '') + '" onclick="homeChip=\'' + c[0] + '\';hl()">' + c[1] + '</button>';
+  }).join('');
+}
+
+function toggleQuick(term, ctx) {
+  q = q.toLowerCase().trim() === term ? '' : term;
+  mapDismissed = false;
+  if (ctx === 'home') {
+    var inp = $('#q1');
+    if (inp) inp.value = q;
+    hl();
+    var qp = $('#home-qp');
+    if (qp) qp.innerHTML = quickPillsHTML('home');
+  } else {
+    var inp2 = $('#q2');
+    if (inp2) inp2.value = q;
+    drawMap();
+    refreshMapFilterBox();
+  }
+}
+
+function setPriceChip(tier, ctx) {
+  priceChip = tier;
+  mapDismissed = false;
+  if (ctx === 'home') {
+    var hp = $('#home-prices');
+    if (hp) hp.innerHTML = priceFilterHTML('home');
+    hl();
+  } else {
+    drawMap();
+    refreshMapFilterBox();
+  }
+}
+
+// Consolidated Map Filter Box Helpers
+function activeMapFilterCount() {
+  var c = 0;
+  if (chip !== 'near') c++;
+  if (priceChip !== 'all') c++;
+  if (QUICK_PILLS.some(function(p) { return p[0] === q.toLowerCase().trim(); })) c++;
+  return c;
+}
+
+function mapFilterBoxHTML() {
+  if (!mapFilterOpen) return '';
+  var cats = [
+    ['near', 'All (' + PLACES.length + ')'],
+    ['mensa', 'Mensas'],
+    ['fast', 'Quick bites'],
+    ['rest', 'Restaurants'],
+    ['ben', 'Student Deals'],
+    ['saved', 'Saved']
+  ];
+  var cnt = activeMapFilterCount();
+  return '<div class="flt-box" onclick="event.stopPropagation()">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+    '<b style="font-size:15px">Filter Places</b>' +
+    '<div style="display:flex;align-items:center;gap:8px">' +
+    (cnt ? '<button class="qpill" style="padding:4px 10px;font-size:12px" onclick="resetMapFilters()">Reset (' + cnt + ')</button>' : '') +
+    '<button class="clr-q" onclick="mapFilterOpen=false;refreshMapFilterBox()" aria-label="Close filters">✕</button>' +
+    '</div></div>' +
+    '<div class="flt-sec-lbl">Category</div>' +
+    '<div class="chips wr">' + cats.map(function(c) {
+      return '<button class="chip' + (chip === c[0] ? ' on' : '') + '" onclick="setMapCat(\'' + c[0] + '\')">' + c[1] + '</button>';
+    }).join('') + '</div>' +
+    '<div class="flt-sec-lbl">Price Range</div>' +
+    '<div class="chips wr">' + PRICE_TIERS.map(function(t) {
+      return '<button class="chip' + (priceChip === t[0] ? ' pr-on' : '') + '" onclick="setPriceChip(\'' + t[0] + '\',\'map\')">' + t[1] + '</button>';
+    }).join('') + '</div>' +
+    '<div class="flt-sec-lbl">Quick Cuisine</div>' +
+    '<div class="chips wr">' + QUICK_PILLS.map(function(p) {
+      return '<button class="qpill' + (q.toLowerCase().trim() === p[0] ? ' on' : '') + '" onclick="toggleQuick(\'' + p[0] + '\',\'map\')">' + p[1] + '</button>';
+    }).join('') + '</div></div>';
+}
+
+function refreshMapFilterBox() {
+  var box = $('#map-flt-box');
+  if (box) box.innerHTML = mapFilterBoxHTML();
+  var btn = $('#map-flt-btn');
+  if (btn) {
+    var cnt = activeMapFilterCount();
+    btn.className = 'flt-btn' + (mapFilterOpen || cnt > 0 ? ' active' : '');
+    btn.innerHTML = ic('filter', 16) + ' ' + tx('Filters') + (cnt ? ' <span class="flt-badge">' + cnt + '</span>' : '');
+  }
+}
+
+function setMapCat(c) {
+  chip = c;
+  mapDismissed = false;
+  drawMap();
+  refreshMapFilterBox();
+}
+
+function resetMapFilters() {
+  chip = 'near';
+  priceChip = 'all';
+  q = '';
+  mapDismissed = false;
+  var inp = $('#q2');
+  if (inp) inp.value = '';
+  drawMap();
+  refreshMapFilterBox();
+}
+
+function closeMapCard() {
+  sel = null;
+  mapDismissed = true;
+  drawPins();
+}
+
+var T = {
+  home: function() {
+    return '<div class="pg">' +
+      '<h2 class="hi">Hi, ' + esc(first()) + ' 👋</h2>' +
+      '<p class="mt" style="margin:3px 0 0">Discover all ' + PLACES.length + ' student spots around ' + esc(curSchool().short) + '</p>' +
+      '<label class="srch">' + ic('search', 20) + '<input id="q1" placeholder="Search pizza, pasta, burger, kebab, vegi..." value="' + esc(q) + '" oninput="q=this.value;hl()">' +
+      (q ? '<button class="clr-q" onclick="event.preventDefault();q=\'\';$(\'#q1\').value=\'\';hl()">×</button>' : '') + '</label>' +
+      '<div class="qpills" id="home-qp">' + quickPillsHTML('home') + '</div>' +
+      '<div class="pc"><div><div style="font-size:13.5px;opacity:.9">My points</div><div class="big"><i class="gd"></i>' + pts + ' pts</div></div>' +
+      '<button class="wb" onclick="tab=\'pts\';render()">View rewards →</button></div>' +
+      '<div id="hs"></div>' +
+      '<div class="row2" style="margin-top:6px"><div style="display:flex;align-items:center;gap:8px"><h3>All Restaurants &amp; Mensas</h3><span class="cnt-badge" id="home-cnt">' + PLACES.length + '</span></div>' +
+      '<a onclick="tab=\'map\';render()">Open Map</a></div>' +
+      '<p class="mt" style="margin:2px 0 8px;font-size:13px">Sorted by distance from ' + esc(originLabel()) + '</p>' +
+      '<div class="chips" id="home-cats">' + homeCatsHTML() + '</div>' +
+      '<div class="chips" id="home-prices" style="margin-top:4px">' + priceFilterHTML('home') + '</div>' +
+      '<div id="hl" style="margin-top:6px"></div></div>';
+  },
+
+  map: function() {
+    var cnt = activeMapFilterCount();
+    return '<div class="mpw">' +
+      '<div class="ov">' +
+      '<div class="map-top-row">' +
+      '<label class="srch">' + ic('search', 19) + '<input id="q2" placeholder="Search pizza, kebab, vegi..." value="' + esc(q) + '" oninput="q=this.value;mapDismissed=false;drawMap();refreshMapFilterBox()">' +
+      (q ? '<button class="clr-q" onclick="event.preventDefault();q=\'\';$(\'#q2\').value=\'\';mapDismissed=false;drawMap();refreshMapFilterBox()">×</button>' : '') + '</label>' +
+      '<button id="map-flt-btn" class="flt-btn' + (mapFilterOpen || cnt > 0 ? ' active' : '') + '" onclick="event.stopPropagation();mapFilterOpen=!mapFilterOpen;refreshMapFilterBox()">' +
+      ic('filter', 16) + ' Filters' + (cnt ? ' <span class="flt-badge">' + cnt + '</span>' : '') + '</button>' +
+      '</div>' +
+      '<div id="map-flt-box">' + mapFilterBoxHTML() + '</div>' +
+      '</div>' +
+      '<div id="map"></div>' +
+      '<div class="zb">' +
+      '<button onclick="zoom(1)" aria-label="Zoom in">+</button>' +
+      '<button onclick="zoom(-1)" aria-label="Zoom out">−</button>' +
+      '<button onclick="recenterOrigin()" aria-label="Center on school or location" title="Center on campus/GPS">◎</button>' +
+      '<button onclick="toggleMapStyle()" aria-label="Toggle map theme" title="Toggle Light/Dark map">' + (set.map === 'dark' ? '☀' : '☾') + '</button>' +
+      '<a id="zl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Z%C3%BCrich" aria-label="Open in Google Maps" title="Open in Google Maps">↗</a>' +
+      '</div>' +
+      '<div class="bw"><div class="ps" id="ps"></div><div id="mc"></div></div></div>';
+  },
+
+  pts: function() {
+    var k = lvl(), nx = LV[k + 1], pct = nx ? Math.round((life - LV[k][1]) / (nx[1] - LV[k][1]) * 100) : 100;
+    return '<div class="pg"><h2 class="hi">Points &amp; Rewards</h2>' +
+      '<div class="pc"><div><div>My points</div><div class="big"><i class="gd"></i>' + pts + ' pts</div></div></div>' +
+      '<div class="box"><b>Level ' + (k + 1) + ': ' + LV[k][0] + '</b> <span class="mt">' + life + ' lifetime pts' + (nx ? ' · ' + (nx[1] - life) + ' to ' + nx[0] : '') + '</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="box"><b>Redeem</b>' + RW.map(function(r, j) {
+        return '<div class="rw"><span>' + r[0] + ' <span class="mt">' + r[1] + ' pts</span></span><button class="bt sm' + (pts < r[1] ? ' dis' : '') + '" onclick="redeem(' + j + ')">Redeem</button></div>';
+      }).join('') + '</div>' +
+      '<div class="box"><b>Vouchers</b>' + (vs.length ? vs.map(function(v, j) {
+        return '<div class="rw' + (v.u ? ' used' : '') + '"><span>' + esc(v.l) + '<br><span class="code">' + esc(v.c) + '</span></span>' + (v.u ? '<span class="mt">Used</span>' : '<button class="bt sm sec" onclick="useV(' + j + ')">Mark as used</button>') + '</div>';
+      }).join('') : '<p class="mt">No vouchers yet. Check in at any restaurant to earn points!</p>') + '</div></div>';
+  },
+
+  id: function() {
+    return '<div class="pg"><h2 class="hi">Student ID</h2>' +
+      '<p class="mt">Optional. Scan your Legi / student ID to keep it handy. The photo stays strictly on this device.</p>' +
+      (idv ? '<img class="idimg" src="' + idv.img + '" alt="Student ID">' : '<p class="box mt">No card yet.</p>') +
+      '<label class="bt" for="gf" style="text-align:center;cursor:pointer">' + (idv ? 'Replace card' : 'Scan student ID') + '</label>' +
+      '<input type="file" id="gf" accept="image/*" hidden onchange="scan(event)">' +
+      '<div id="gm" role="alert" style="text-align:center;margin-top:14px"></div>' +
+      (idv ? '<p><button class="bt sec" onclick="tap(this,delId)">Delete my card</button></p>' : '') + '</div>';
+  },
+
+  me: function() {
+    var s = curSchool();
+    var th = ld('stood_theme', 'auto');
+    var g = function(l, k, o) {
+      return '<div class="grp">' + l + '</div><div class="chips wr">' + o.map(function(x) {
+        return '<button class="chip' + (set[k] === x[0] ? ' on' : '') + '" onclick="setOpt(\'' + k + '\',\'' + x[0] + '\')">' + x[1] + '</button>';
+      }).join('') + '</div>';
+    };
+    return '<div class="pg">' +
+      '<h2 class="hi">' + esc(user.name) + '</h2>' +
+      '<p class="mt" style="margin:4px 0 12px">' + esc(user.email) + '</p>' +
+      '<div class="box"><b>Your School in Zürich</b>' +
+      '<p class="mt" style="margin:4px 0 10px;font-size:13.5px">' + esc(s.name) + ' (' + esc(s.track) + ') · ' + esc(s.addr) + '</p>' +
+      '<button class="bt sec" onclick="openSchoolModal()">🎓 Change Zürich School (' + esc(s.short) + ')</button></div>' +
+      '<div class="box"><b>Settings</b>' +
+      g('Language', 'lang', [['en', 'English'], ['de', 'Deutsch']]) +
+      g('Map style', 'map', [['light', 'Light (OSM)'], ['dark', 'Dark (Esri)']]) +
+      g('Text size', 'size', [['s', 'Small'], ['m', 'Default'], ['l', 'Large']]) +
+      '<div class="grp">Appearance</div><div class="chips wr">' + [['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']].map(function(x) {
+        return '<button class="chip' + (th === x[0] ? ' on' : '') + '" onclick="setTheme(\'' + x[0] + '\')">' + x[1] + '</button>';
+      }).join('') + '</div></div>' +
+      '<button class="bt sec" onclick="logout()">Log out</button>' +
+      '<p><button class="bt sec" onclick="tap(this,eraseAll)">Erase all app data</button></p></div>';
+  }
+};
+
+function hl() {
+  var L = items(q, homeChip, priceChip);
+  var cnt = $('#home-cnt');
+  if (cnt) cnt.textContent = L.length;
+  var hc = $('#home-cats');
+  if (hc) hc.innerHTML = homeCatsHTML();
+  var el = $('#hl');
+  if (el) el.innerHTML = L.length ? L.map(card).join('') : '<p class="box mt">No places match your search or price filter. Try clearing filters!</p>';
+}
+
+function hs() {
+  var e = $('#hs');
+  if (!e) return;
+  var L = PLACES.map(function(p, i) { return i; }).filter(function(i) { return fav[i]; }).sort(function(a, b) { return dk(PLACES[a]) - dk(PLACES[b]); });
+  if (!L.length) {
+    e.innerHTML = '';
+    return;
+  }
+  e.innerHTML = '<div class="row2" style="margin-top:4px"><h3>Saved (' + L.length + ')</h3></div>' + L.map(card).join('') + '<div style="height:10px"></div>';
+}
+
+// 9. Zürich School Selector Modal
+function openSchoolModal() {
+  var m = $('#modal');
+  if (!m) return;
+  m.innerHTML = '<div class="modal-bg" onclick="if(event.target===this)closeModal()">' +
+    '<div class="modal-card">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+    '<b style="font-size:20px">Select Your School in Zürich</b>' +
+    '<button class="clr-q" onclick="closeModal()" aria-label="Close">✕</button></div>' +
+    '<p class="mt" style="margin:0 0 12px;font-size:13.5px">Gymmis, Kantonsschulen, KVZ, Juventus, HMS, IMS &amp; BMS. Updates distances and your map pin.</p>' +
+    SCHOOLS.map(function(s) {
+      var on = s.id === set.school;
+      return '<div class="sch-item' + (on ? ' on' : '') + '" onclick="selectSchool(\'' + s.id + '\')">' +
+        '<div><b>' + esc(s.name) + '</b> <span class="cnt-badge">' + esc(s.track) + '</span>' +
+        '<div class="mt" style="font-size:13px;margin-top:2px">' + esc(s.addr) + '</div></div>' +
+        '<span style="font-weight:800;color:var(--b)">' + (on ? '✓' : '›') + '</span></div>';
+    }).join('') +
+    '</div></div>';
+}
+function closeModal() {
+  var m = $('#modal');
+  if (m) m.innerHTML = '';
+}
+function selectSchool(id) {
+  set.school = id;
+  sv('stood_set', set);
+  var s = curSchool();
+  me = null;
+  mc = [s.la, s.lo];
+  mz = 15;
+  closeModal();
+  toast('School set to ' + s.short);
+  render();
+}
+
+// 10. Place Details, Check-Ins & Reviews
+function open_(i) {
+  sh = i;
+  rq = false;
+  rs = rv[i] ? rv[i].s : 0;
+  rt = rv[i] ? rv[i].t : '';
+  sheet();
+}
+function closeSh() {
+  sh = null;
+  sheet();
+  rf();
+}
+function favT(i) {
+  fav[i] = !fav[i];
+  sv('stood_fav', fav);
+  fj = i;
+  sheet();
+  fj = -1;
+  toast(fav[i] ? 'Saved' : 'Removed from saved');
+  rf();
+}
+function fv(i) {
+  fav[i] = !fav[i];
+  sv('stood_fav', fav);
+  toast(fav[i] ? 'Saved' : 'Removed from saved');
+  rf();
+}
+function rf() {
+  if (tab === 'home') {
+    hl();
+    hs();
+  } else if (tab === 'map') {
+    drawPins();
+  }
+}
+
+var HRS = {
+  'Holy Cow! Zähringerstrasse': 'Mon, Tue, Sun 11:00–22:00 · Wed–Sat 11:00–23:00',
+  'Holy Cow! Löwenstrasse': 'Mon–Thu 11:00–22:30 · Fri–Sat 11:00–23:30 · Sun 11:00–22:00',
+  'Subway Stauffacherstrasse': 'Mon–Thu 09:00–23:00 · Fri–Sat 09:00–01:00 · Sun 09:00–22:00'
+};
+
+function sheet() {
+  var i = sh;
+  var box = $('#sheet');
+  if (!box) return;
+  if (i == null) {
+    box.innerHTML = '';
+    return;
+  }
+  var p = PLACES[i];
+  var o = rv[i];
+  var c = ci[i] || { s: 0, d: '' };
+  var dn = c.d === today();
+  var qq = encodeURIComponent(p.n + ', ' + p.a + ', Zürich');
+  var host = p.u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+
+  var rvw = rq ? (o
+    ? '<div class="box"><b>Your review</b><div class="stars"><button class="on" style="font-size:22px">' + '★'.repeat(o.s) + '</button></div><p>' + esc(o.t) + '</p><p class="mt" style="margin:0">Posted. Reviews can\'t be changed.</p></div>'
+    : '<div class="box"><b>Your review</b> <span class="mt">One per place, can\'t be changed later.</span><div class="stars">' + [1, 2, 3, 4, 5].map(function(k) {
+        return '<button class="' + (k <= rs ? 'on' : '') + '" onclick="rs=' + k + ';sheet()" aria-label="' + k + ' stars">★</button>';
+      }).join('') + '</div><textarea rows="2" placeholder="What did you think?" oninput="rt=this.value">' + esc(rt) + '</textarea><button class="bt sec" onclick="tap(this,function(){saveRv(' + i + ')})">Post review</button></div>')
+    : '';
+
+  box.innerHTML = '<div class="dt">' +
+    '<div class="hero2" style="background:' + p.c + '"><span class="big2">' + p.e + '</span>' +
+    '<button class="rb" onclick="closeSh()" aria-label="Back">' + ic('back') + '</button>' +
+    '<button class="rb r" onclick="favT(' + i + ')" aria-label="Favourite">' + (fav[i] ? '♥' : '♡') + '</button></div>' +
+    '<div class="dc">' +
+    '<h1 style="text-align:left;margin:0 0 6px;font-size:28px">' + esc(p.n) + '</h1>' +
+    '<div class="mt">' + (o ? '<b style="color:var(--n)">★ ' + o.s + '.0</b> · 1 review' : 'No reviews yet') + ' · ' + dd(p) + ' (~' + walkMins(p) + ' min walk) · ~CHF ' + p.pr + '</div>' +
+    '<h3 style="margin:16px 0 8px">Student benefit</h3>' +
+    '<div class="bn"><i></i><div><b>' + esc(p.s) + '</b><div class="mt" style="margin-top:3px">' + esc(p.d) + '. Show your student ID to access the benefit.</div></div></div>' +
+    '<div class="info">' +
+    '<div class="ir"><span class="it">' + ic('globe', 24) + '</span><div><b>Website</b><div><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(host) + ' ↗</a></div></div></div>' +
+    '<div class="ir"><span class="it">' + ic('pin', 24) + '</span><div><b>Location</b><div class="mt">' + esc(p.a) + ', Zürich</div></div></div>' +
+    '<div class="ir"><span class="it">' + ic('clock', 24) + '</span><div><b>Hours</b><div class="mt">' + esc(HRS[p.n] || 'Typical lunch & dinner hours · Check website') + '</div></div></div>' +
+    '<div class="ir"><span class="it">' + ic('lines', 24) + '</span><div><b>Description</b><div class="mt">' + esc(p.i) + '</div></div></div>' +
+    '</div>' +
+    '<div class="bb">' +
+    '<a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + qq + '">' + ic('nav', 20) + ' Directions</a>' +
+    '<a class="bt sec" target="_blank" rel="noopener" href="' + esc(p.u) + '">' + ic('ext', 20) + ' Website</a>' +
+    '<button class="bt ol" onclick="rq=!rq;sheet()">' + ic('star', 20) + ' Rate</button>' +
+    '</div>' +
+    rvw +
+    '<div class="box"><b>Loyalty Stamps</b><div class="stamps">' + [0, 1, 2, 3, 4].map(function(k) {
+      return '<i class="st' + (k < c.s ? ' on' : '') + '"></i>';
+    }).join('') + '</div><button class="bt' + (dn ? ' dis' : '') + '" onclick="checkin(' + i + ')">Check in, +10 pts</button></div>' +
+    '</div></div>';
+}
+
+function checkin(i) {
+  var c = ci[i] || { d: '', s: 0 };
+  if (c.d === today()) return toast('Already checked in today');
+  c.d = today();
+  c.s++;
+  add(10);
+  var m = 'Checked in, +10 pts';
+  if (c.s >= 5) {
+    c.s = 0;
+    add(50);
+    m = '5 stamps! +50 bonus pts';
+  }
+  ci[i] = c;
+  sv('stood_ci', ci);
+  note((c.s === 0 ? '5 stamps at ' : 'Checked in at ') + PLACES[i].n);
+  toast(m);
+  sheet();
+}
+function saveRv(i) {
+  if (rv[i]) return;
+  if (!rs) return toast('Pick a star rating');
+  rv[i] = { s: rs, t: rt.trim() };
+  sv('stood_rv', rv);
+  note('Review posted for ' + PLACES[i].n);
+  toast('Review posted');
+  sheet();
+}
+
+// 11. Keyless Interactive Zürich Map (OpenStreetMap & Esri + SVG Zürich Vector Underlay)
+function mapUrl(p) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p ? p.n + ', ' + p.a + ', Zürich' : 'Zürich Hauptbahnhof');
+}
+function wx(lo, z) { return (lo + 180) / 360 * 256 * Math.pow(2, z); }
+function wy(la, z) {
+  var r = la * Math.PI / 180;
+  return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * Math.pow(2, z);
+}
+
+// Zürich Vector Geography Underlay
+var LAKE = [[47.3663, 8.5410], [47.3655, 8.5445], [47.3640, 8.5480], [47.3560, 8.5520], [47.3490, 8.5590], [47.3380, 8.5690], [47.3200, 8.5800], [47.3200, 8.5300], [47.3300, 8.5320], [47.3400, 8.5330], [47.3540, 8.5340], [47.3610, 8.5340], [47.3640, 8.5375]];
+var LIMMAT = [[47.3663, 8.5410], [47.3702, 8.5428], [47.3717, 8.5434], [47.3737, 8.5437], [47.3772, 8.5425], [47.3800, 8.5385], [47.3869, 8.5300], [47.3920, 8.5100], [47.3960, 8.4900]];
+var SIHL = [[47.3400, 8.5200], [47.3500, 8.5240], [47.3600, 8.5290], [47.3665, 8.5313], [47.3745, 8.5350], [47.3800, 8.5385]];
+var GRN = [
+  [[47.3820, 8.5560], [47.4000, 8.5580], [47.4150, 8.5700], [47.4150, 8.5900], [47.3800, 8.5900]],
+  [[47.3955, 8.5470], [47.3955, 8.5520], [47.3995, 8.5520], [47.3995, 8.5470]],
+  [[47.3560, 8.5580], [47.3620, 8.5580], [47.3620, 8.5640], [47.3560, 8.5640]]
+];
+var RDS = [
+  [[47.3779, 8.5403], [47.3667, 8.5390]],
+  [[47.3668, 8.5455], [47.3763, 8.5477]],
+  [[47.3770, 8.5445], [47.3850, 8.5470], [47.3960, 8.5490]],
+  [[47.3800, 8.4900], [47.3770, 8.5030], [47.3745, 8.5200], [47.3737, 8.5282]],
+  [[47.3664, 8.5453], [47.3635, 8.5527], [47.3496, 8.5612]]
+];
+var LBL = [
+  [47.3779, 8.5403, 'Zürich HB'],
+  [47.3750, 8.5495, 'UZH / ETH'],
+  [47.3975, 8.5530, 'Irchel'],
+  [47.4110, 8.5470, 'Oerlikon'],
+  [47.3420, 8.5450, 'Zürichsee'],
+  [47.3699, 8.5391, 'Paradeplatz'],
+  [47.3769, 8.5439, 'Central'],
+  [47.3669, 8.5468, 'Stadelhofen']
+];
+
+// Keyless Tile Providers (Zero carto.com URLs, zero iframes)
+function tileUrl(z, x, y, dark) {
+  if (dark) {
+    return 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/' + z + '/' + y + '/' + x;
+  }
+  var sub = 'abc'[(x + y) % 3];
+  return 'https://' + sub + '.tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png';
+}
+
+var tok = 0, pan = [0, 0], V = { M: 60 }, zd = 0, zt = 0, sc = 1;
+function tOk() {
+  tok++;
+  var a = document.querySelector('.attr');
+  if (a) a.textContent = set.map === 'dark' ? '© Esri · OpenStreetMap' : '© OpenStreetMap contributors';
+}
+function tErr(img) {
+  img.style.display = 'none';
+}
+function ctr(dx, dy) {
+  var N = 256 * Math.pow(2, mz);
+  var x = wx(mc[1], mz) + dx;
+  var y = wy(mc[0], mz) + dy;
+  mc = [Math.atan(Math.sinh(Math.PI - 2 * Math.PI * y / N)) * 180 / Math.PI, x / N * 360 - 180];
+}
+
+function cardHTML() {
+  var p = sel != null ? PLACES[sel] : null;
+  if (!p) return '';
+  return '<div class="mcard">' +
+    '<button class="mcard-close" onclick="event.stopPropagation();closeMapCard()" aria-label="Close selected restaurant" title="Close">✕</button>' +
+    '<div style="min-width:0;flex:1;padding-right:16px">' +
+    '<div style="display:flex;align-items:center;gap:6px"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.n) + '</b>' +
+    '<button class="hb" onclick="fv(' + sel + ')" aria-label="Save place" style="font-size:20px;padding:2px">' + (fav[sel] ? '♥' : '♡') + '</button></div>' +
+    '<div class="mt" style="font-size:13px">' + ic('pin', 14) + ' ' + dd(p) + ' (~' + walkMins(p) + ' min) · ' + rate(sel) + '</div>' +
+    '<div class="card-meta-row">' +
+    '<span class="pl">' + esc(p.s) + '</span>' +
+    '<span class="pr-pill">~CHF ' + p.pr + '</span>' +
+    '<a class="wlink" href="' + esc(p.u) + '" target="_blank" rel="noopener" aria-label="Visit ' + esc(p.n) + ' website">' + ic('ext', 13) + ' Website</a>' +
+    '</div></div>' +
+    '<button class="bt sm" onclick="open_(' + sel + ')">Details</button></div>';
+}
+
+function pinsHTML() {
+  var A = items(q, chip, priceChip);
+  if (!A.includes(sel)) {
+    sel = (!mapDismissed && A.length) ? A[0] : null;
+  }
+  var orig = originPos();
+  var ox = wx(orig[1], mz) - V.L0;
+  var oy = wy(orig[0], mz) - V.T0;
+
+  var routeSvg = '';
+  if (sel != null && PLACES[sel]) {
+    var sp = PLACES[sel];
+    var sx = wx(sp.lo, mz) - V.L0;
+    var sy = wy(sp.la, mz) - V.T0;
+    routeSvg = '<svg width="' + V.W + '" height="' + V.H + '" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2">' +
+      '<line x1="' + ox + '" y1="' + oy + '" x2="' + sx + '" y2="' + sy + '" stroke="#3d7cf5" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/></svg>';
+  }
+
+  var originHtml = '<div class="origin-pin" style="left:' + ox + 'px;top:' + oy + 'px">🎓 ' + esc(me ? 'You' : curSchool().short) + '</div>';
+
+  // Cluster overlapping markers when zoomed out
+  var clusters = [];
+  var threshold = mz >= 16 ? 12 : (mz === 15 ? 28 : 42);
+  A.forEach(function(i) {
+    var p = PLACES[i];
+    var x = wx(p.lo, mz) - V.L0;
+    var y = wy(p.la, mz) - V.T0;
+    if (i === sel) {
+      clusters.push({ x: x, y: y, items: [i], isSel: true });
+      return;
+    }
+    var placed = false;
+    for (var c = 0; c < clusters.length; c++) {
+      var cl = clusters[c];
+      if (!cl.isSel && Math.hypot(cl.x - x, cl.y - y) < threshold) {
+        cl.items.push(i);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) clusters.push({ x: x, y: y, items: [i], isSel: false });
+  });
+
+  var pins = clusters.map(function(cl) {
+    if (cl.items.length > 1) {
+      var firstIdx = cl.items[0];
+      return '<div class="clpin" style="left:' + cl.x + 'px;top:' + cl.y + 'px" onclick="zoomCluster(' + firstIdx + ')">+' + cl.items.length + '</div>';
+    }
+    var idx = cl.items[0];
+    var p = PLACES[idx];
+    var isSel = idx === sel;
+    return '<div class="spin' + (isSel ? ' sel' : '') + '" style="left:' + cl.x + 'px;top:' + cl.y + 'px" onclick="pk(' + idx + ')">' +
+      '<span>' + p.e + '</span><span>' + (isSel ? esc(p.n) : 'CHF ' + p.pr) + '</span></div>';
+  }).join('');
+
+  return routeSvg + originHtml + pins;
+}
+
+function zoomCluster(i) {
+  mapDismissed = false;
+  sel = i;
+  var p = PLACES[i];
+  mc = [p.la, p.lo];
+  mz = Math.min(17, mz + 2);
+  drawMap();
+}
+
+function panel(A) {
+  var p = sel != null ? PLACES[sel] : null;
+  var ps = $('#ps');
+  if (ps) {
+    ps.innerHTML = A.length ? A.slice(0, 20).map(function(i) {
+      return '<button class="chip' + (i === sel ? ' on' : '') + '" onclick="selP(' + i + ')">' + esc(PLACES[i].n) + '</button>';
+    }).join('') : '<div class="chip" style="cursor:default">No places match</div>';
+  }
+  var mcard = $('#mc');
+  if (mcard) mcard.innerHTML = cardHTML();
+  var zl = $('#zl');
+  if (zl) zl.href = mapUrl(p);
+}
+
+function drawPins() {
+  var e = $('#pins');
+  if (!e) return drawMap();
+  e.innerHTML = pinsHTML();
+  panel(items(q, chip, priceChip));
+}
+function pk(i) {
+  if (mvd) return;
+  mapDismissed = false;
+  sel = i;
+  drawPins();
+}
+function selP(i) {
+  mapDismissed = false;
+  sel = i;
+  var p = PLACES[i];
+  ctr(-pan[0], -pan[1]);
+  pan = [0, 0];
+  mc = [p.la, p.lo];
+  if (mz < 15) mz = 15;
+  drawMap();
+}
+function recenterOrigin() {
+  var o = originPos();
+  mc = [o[0], o[1]];
+  mz = 15;
+  pan = [0, 0];
+  drawMap();
+  toast('Centered on ' + (me ? 'your location' : curSchool().short));
+}
+function toggleMapStyle() {
+  set.map = set.map === 'dark' ? 'light' : 'dark';
+  sv('stood_set', set);
+  render();
+}
+
+function drawMap() {
+  var m = $('#map');
+  if (!m) return;
+  ctr(-pan[0], -pan[1]);
+  pan = [0, 0];
+  var A = items(q, chip, priceChip);
+  if (!A.includes(sel)) {
+    sel = (!mapDismissed && A.length) ? A[0] : null;
+  }
+
+  var D = set.map === 'dark';
+  var W0 = m.clientWidth || 360;
+  var H0 = m.clientHeight || 520;
+  var M = 60;
+  var W = W0 + 2 * M;
+  var H = H0 + 2 * M;
+  var L0 = wx(mc[1], mz) - W / 2;
+  var T0 = wy(mc[0], mz) - H / 2;
+  var Z = Math.pow(2, mz);
+
+  var pos = function(p) { return [wx(p.lo, mz) - L0, wy(p.la, mz) - T0]; };
+  var P = function(a) { return a.map(function(c) { return pos({ la: c[0], lo: c[1] }); }); };
+  var jn = function(a) { return a.map(function(q) { return q[0].toFixed(0) + ',' + q[1].toFixed(0); }).join(' '); };
+
+  var K = D
+    ? { bg: '#18223d', park: '#1c424b', lake: '#0a122e', road: '#3a538a', lb: '#cbd6f5' }
+    : { bg: '#e6eef5', park: '#dcebdc', lake: '#c5d9f2', road: '#ffffff', lb: '#5b6b9a' };
+
+  var sw = Math.max(2, (mz - 9) * 1.5);
+  var rw = Math.max(3, 2 + (mz - 11) * 1.3);
+  var RP = RDS.map(P);
+  var lk = P(LAKE);
+  var gp = GRN.map(P);
+  var rl = [P(LIMMAT), P(SIHL)];
+
+  var tl = '';
+  for (var txIdx = Math.floor(L0 / 256); txIdx <= Math.floor((L0 + W) / 256); txIdx++) {
+    for (var tyIdx = Math.floor(T0 / 256); tyIdx <= Math.floor((T0 + H) / 256); tyIdx++) {
+      if (tyIdx >= 0 && tyIdx < Z) {
+        var wrappedX = ((txIdx % Z) + Z) % Z;
+        tl += '<img alt="" draggable="false" referrerpolicy="no-referrer" src="' + tileUrl(mz, wrappedX, tyIdx, D) + '" style="left:' + (txIdx * 256 - L0) + 'px;top:' + (tyIdx * 256 - T0) + 'px" onload="tOk()" onerror="tErr(this)">';
+      }
+    }
+  }
+
+  var base = '<svg width="' + W + '" height="' + H + '" style="position:absolute;left:0;top:0" aria-hidden="true">' +
+    '<rect width="' + W + '" height="' + H + '" fill="' + K.bg + '"/>' +
+    gp.map(function(g) { return '<polygon points="' + jn(g) + '" fill="' + K.park + '"/>'; }).join('') +
+    '<polygon points="' + jn(lk) + '" fill="' + K.lake + '"/>' +
+    rl.map(function(l, k) { return '<polyline points="' + jn(l) + '" fill="none" stroke="' + K.lake + '" stroke-width="' + (k ? sw * 0.7 : sw) + '" stroke-linejoin="round"/>'; }).join('') +
+    RP.map(function(r) { return '<polyline points="' + jn(r) + '" fill="none" stroke="' + K.road + '" stroke-width="' + rw + '" stroke-linecap="round" stroke-linejoin="round"/>'; }).join('') +
+    LBL.map(function(l) {
+      var o = pos({ la: l[0], lo: l[1] });
+      return '<text x="' + (o[0] + 6) + '" y="' + (o[1] - 6) + '" font-size="11.5" font-weight="700" fill="' + K.lb + '" font-family="system-ui,sans-serif">' + l[2] + '</text>';
+    }).join('') +
+    '</svg>';
+
+  V = { L0: L0, T0: T0, M: M, D: D, W: W, H: H };
+  m.style.background = K.bg;
+  m.innerHTML = '<div id="lay" style="left:' + (-M) + 'px;top:' + (-M) + 'px;width:' + W + 'px;height:' + H + 'px">' +
+    base + '<div class="tl">' + tl + '</div><div id="pins">' + pinsHTML() + '</div></div>' +
+    '<div class="attr">' + (tok ? (D ? '© Esri · OpenStreetMap' : '© OpenStreetMap contributors') : 'Zürich Vector + Street Map') + '</div>';
+  panel(A);
+}
+
+function zoom(d) {
+  var nz = Math.max(11, Math.min(17, mz + zd + d));
+  if (nz === mz + zd) return;
+  var l = $('#lay');
+  if (l && !zd) l.style.transformOrigin = (V.W / 2 - pan[0]) + 'px ' + (V.H / 2 - pan[1]) + 'px';
+  zd = nz - mz;
+  if (l) {
+    l.style.transition = 'transform .18s';
+    l.style.transform = 'translate(' + pan[0] + 'px,' + pan[1] + 'px) scale(' + Math.pow(2, zd) + ')';
+  }
+  clearTimeout(zt);
+  zt = setTimeout(applyZoom, 200);
+}
+function applyZoom() {
+  clearTimeout(zt);
+  ctr(-pan[0], -pan[1]);
+  pan = [0, 0];
+  mz = Math.max(11, Math.min(17, mz + zd));
+  zd = 0;
+  sc = 1;
+  drawMap();
+}
+
+// Pointer & Pinch-to-Zoom Handlers
+var ptr = new Map();
+var pd = 0;
+document.addEventListener('pointerdown', function(e) {
+  if (!e.target.closest('#map') || e.target.closest('button,a,.spin,.clpin')) return;
+  ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 2) {
+    var a = Array.from(ptr.values());
+    pd = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1;
+    dr = null;
+    mvd = true;
+    sc = 1;
+    var l = $('#lay');
+    if (l) {
+      l.style.transition = 'none';
+      l.style.transformOrigin = (V.W / 2 - pan[0]) + 'px ' + (V.H / 2 - pan[1]) + 'px';
+    }
+  } else if (ptr.size === 1) {
+    dr = { x: e.clientX, y: e.clientY, p: pan.slice() };
+    mvd = false;
+  }
+});
+window.addEventListener('pointermove', function(e) {
+  if (ptr.has(e.pointerId)) ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  var l = $('#lay');
+  if (pd && ptr.size === 2) {
+    var a = Array.from(ptr.values());
+    sc = Math.max(0.4, Math.min(2.5, Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) / pd));
+    if (l) l.style.transform = 'translate(' + pan[0] + 'px,' + pan[1] + 'px) scale(' + sc + ')';
+    return;
+  }
+  if (!dr) return;
+  var dx = e.clientX - dr.x;
+  var dy = e.clientY - dr.y;
+  if (Math.abs(dx) + Math.abs(dy) > 5) mvd = true;
+  if (mvd && l) l.style.transform = 'translate(' + (dr.p[0] + dx) + 'px,' + (dr.p[1] + dy) + 'px)';
+});
+function up(e) {
+  ptr.delete(e.pointerId);
+  if (pd && ptr.size < 2) {
+    var d = Math.round(Math.log2(sc));
+    pd = 0;
+    dr = null;
+    zd = Math.max(11, Math.min(17, mz + d)) - mz;
+    applyZoom();
+    setTimeout(function() { mvd = false; }, 0);
+    return;
+  }
+  if (!dr) return;
+  var d0 = dr;
+  var dx = e.clientX - d0.x;
+  var dy = e.clientY - d0.y;
+  dr = null;
+  if (mvd) {
+    pan = [d0.p[0] + dx, d0.p[1] + dy];
+    if (Math.abs(pan[0]) > V.M * 0.65 || Math.abs(pan[1]) > V.M * 0.65) drawMap();
+    setTimeout(function() { mvd = false; }, 0);
+  } else if (e.target && e.target.closest('#map') && !e.target.closest('button,a,.spin,.clpin')) {
+    if (mapFilterOpen) {
+      mapFilterOpen = false;
+      refreshMapFilterBox();
+    } else if (sel != null) {
+      closeMapCard();
+    }
+  }
+}
+window.addEventListener('pointerup', up);
+window.addEventListener('pointercancel', up);
+
+var wt = 0;
+document.addEventListener('wheel', function(e) {
+  if (e.target.closest('#map')) {
+    e.preventDefault();
+    var t = Date.now();
+    if (t - wt > 220) {
+      wt = t;
+      zoom(e.deltaY < 0 ? 1 : -1);
+    }
+  }
+}, { passive: false });
+
+// 12. Points, Vouchers, Student ID Scanner & Notifications
+function add(n) {
+  pts += n;
+  life += n;
+  sv('stood_pts', pts);
+  sv('stood_life', life);
+}
+function redeem(j) {
+  var r = RW[j];
+  if (pts < r[1]) return toast('Not enough points');
+  pts -= r[1];
+  sv('stood_pts', pts);
+  var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var code = '';
+  for (var k = 0; k < 6; k++) code += A[Math.floor(Math.random() * A.length)];
+  vs.unshift({ c: code, l: r[0], u: false });
+  sv('stood_vs', vs);
+  note('Voucher ready: ' + r[0]);
+  toast('Voucher added');
+  render();
+}
+function useV(j) {
+  vs[j].u = true;
+  sv('stood_vs', vs);
+  render();
+}
+function delId() {
+  idv = null;
+  try { localStorage.removeItem('stood_idv'); } catch (e) {}
+  delete MEM_STORE['stood_idv'];
+  toast('Card deleted');
+  render();
+}
+async function scan(e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var m = $('#gm');
+  var dn = function(x) {
+    m.innerHTML = '<b class="bad">' + tx('Invalid ID') + '</b><br>' + tx(x);
+    e.target.value = '';
+  };
+  m.textContent = tx('Checking...');
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return dn('Upload a JPG, PNG or WebP photo of your student ID.');
+  if (f.size > 15e6) return dn('File is too large.');
+  var t = '';
+  try { t = new TextDecoder('latin1').decode(await f.arrayBuffer()); } catch (x) {}
+  if (BAD_IMG.test(t)) return dn('This image shows signs of editing.');
+  var im = new Image();
+  var u = URL.createObjectURL(f);
+  im.onerror = function() { dn('This file could not be read as an image.'); };
+  im.onload = function() {
+    var L = Math.max(im.width, im.height);
+    var S = Math.min(im.width, im.height);
+    if (L < 320) return dn('Photo is too small to read. Retake it closer.');
+    if (L / S > 2.6) return dn('This does not look like a student ID photo.');
+    var k = Math.min(1, 800 / L);
+    var c = document.createElement('canvas');
+    c.width = im.width * k;
+    c.height = im.height * k;
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u);
+    idv = { img: c.toDataURL('image/jpeg', 0.72) };
+    sv('stood_idv', idv);
+    note('Student ID card added');
+    toast('Card added');
+    render();
+  };
+  im.src = u;
+}
+
+function dotU() {
+  var b = document.querySelector('.bell');
+  if (!b) return;
+  var d = b.querySelector('.dot');
+  var u = ntf.some(function(n) { return !n.r; });
+  if (u && !d) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>');
+  if (!u && d) d.remove();
+}
+function note(t) {
+  ntf.unshift({ t: t, d: new Date().toISOString(), r: false });
+  ntf = ntf.slice(0, 20);
+  sv('stood_ntf', ntf);
+  dotU();
+}
+function renderNd() {
+  var e = $('#nd');
+  if (!e) return;
+  e.innerHTML = nopen && ntf.length
+    ? '<div class="nd"><b>Messages</b>' + ntf.map(function(n) {
+        return '<div class="ni">' + esc(tx(n.t)) + '<small>' + new Date(n.d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</small></div>';
+      }).join('') + '<button class="bt sec sm" style="width:100%;margin-top:10px" onclick="ntf=[];sv(\'stood_ntf\',ntf);nopen=false;dotU();renderNd()">Clear all</button></div>'
+    : '';
+}
+function bellT() {
+  if (!ntf.length) return toast('No messages');
+  nopen = !nopen;
+  if (nopen) {
+    ntf.forEach(function(n) { n.r = true; });
+    sv('stood_ntf', ntf);
+  }
+  dotU();
+  renderNd();
+}
+document.addEventListener('click', function(e) {
+  if (nopen && !e.target.closest('.nd,.bell')) {
+    nopen = false;
+    renderNd();
+  }
+  if (mapFilterOpen && !e.target.closest('#map-flt-box,#map-flt-btn')) {
+    mapFilterOpen = false;
+    refreshMapFilterBox();
+  }
+});
+
+// 13. EN / DE Localization
+var EX = {
+  'Demo Preview (Skip Login)': 'Demo-Vorschau (Ohne Login)',
+  'Create student account': 'Studentenkonto erstellen',
+  'I already have an account': 'Ich habe bereits ein Konto',
+  'Welcome to STOOD': 'Willkommen bei STOOD',
+  'Find places, discover benefits, and enjoy your student experience.': 'Finde Orte, entdecke Vorteile und geniesse dein Studentenleben.',
+  'Log in': 'Anmelden',
+  'Create account': 'Konto erstellen',
+  "Don't have an account?": 'Noch kein Konto?',
+  'Already have an account?': 'Schon ein Konto?',
+  'Create your account': 'Erstelle dein Konto',
+  'Join STOOD with your Zürich school email.': 'Registriere dich mit deiner Zürcher Schul-E-Mail.',
+  'Welcome to STOOD!': 'Willkommen bei STOOD!',
+  'Start exploring': 'Entdecken',
+  'Continue': 'Weiter',
+  'My points': 'Meine Punkte',
+  'View rewards →': 'Belohnungen →',
+  'All Restaurants & Mensas': 'Alle Restaurants & Mensen',
+  'Open Map': 'Karte öffnen',
+  'Restaurants': 'Restaurants',
+  'Quick bites': 'Schnell essen',
+  'Mensas': 'Mensen',
+  'Student Deals': 'Studentenrabatte',
+  'Saved': 'Gespeichert',
+  'All prices': 'Alle Preise',
+  'Under CHF 10': 'Unter CHF 10',
+  'Filters': 'Filter',
+  'Filter Places': 'Orte filtern',
+  'Category': 'Kategorie',
+  'Price Range': 'Preisklasse',
+  'Quick Cuisine': 'Schnellwahl',
+  'Details': 'Details',
+  'Home': 'Start',
+  'Map': 'Karte',
+  'Points': 'Punkte',
+  'ID': 'Ausweis',
+  'Profile': 'Profil',
+  'Points & Rewards': 'Punkte & Belohnungen',
+  'Redeem': 'Einlösen',
+  'Vouchers': 'Gutscheine',
+  'Mark as used': 'Als benutzt markieren',
+  'Used': 'Benutzt',
+  'Free drink': 'Gratis-Getränk',
+  'Free side': 'Gratis-Beilage',
+  '15% off order': '15% Rabatt auf Bestellung',
+  'Free meal': 'Gratis-Menü',
+  'Student ID': 'Studentenausweis',
+  'No card yet.': 'Noch kein Ausweis.',
+  'Scan student ID': 'Studentenausweis scannen',
+  'Replace card': 'Ausweis ersetzen',
+  'Delete my card': 'Meinen Ausweis löschen',
+  'Your School in Zürich': 'Deine Schule in Zürich',
+  'Select Your School in Zürich': 'Wähle deine Schule in Zürich',
+  'Settings': 'Einstellungen',
+  'Language': 'Sprache',
+  'Map style': 'Kartenstil',
+  'Text size': 'Schriftgrösse',
+  'Small': 'Klein',
+  'Default': 'Standard',
+  'Large': 'Gross',
+  'Appearance': 'Darstellung',
+  'Match device': 'Wie Gerät',
+  'Light': 'Hell',
+  'Dark': 'Dunkel',
+  'Log out': 'Abmelden',
+  'Erase all app data': 'Alle App-Daten löschen',
+  'Student benefit': 'Studentenvorteil',
+  'Website': 'Webseite',
+  'Location': 'Standort',
+  'Hours': 'Öffnungszeiten',
+  'Description': 'Beschreibung',
+  'Directions': 'Route',
+  'Rate': 'Bewerten',
+  'Loyalty Stamps': 'Treuestempel',
+  'Check in, +10 pts': 'Einchecken, +10 Pkt.',
+  'Checked in, +10 pts': 'Eingecheckt, +10 Pkt.',
+  'Already checked in today': 'Heute schon eingecheckt',
+  'Not enough points': 'Nicht genug Punkte',
+  'Voucher added': 'Gutschein hinzugefügt',
+  'Removed from saved': 'Aus Gespeichert entfernt',
+  'Tap again to confirm': 'Zum Bestätigen erneut tippen',
+  'Messages': 'Nachrichten',
+  'Clear all': 'Alle löschen',
+  'No messages': 'Keine Nachrichten'
+};
+function tx(s) {
+  if (!s || set.lang !== 'de') return s;
+  var t = s.trim();
+  if (EX[t]) return s.replace(t, EX[t]);
+  return s
+    .replace(/^Hi, /, 'Hallo, ')
+    .replace(/^All \((\d+)\)$/, 'Alle ($1)')
+    .replace(/^Saved \((\d+)\)$/, 'Gespeichert ($1)')
+    .replace(/^Reset \((\d+)\)$/, 'Zurücksetzen ($1)')
+    .replace(/^Discover all (\d+) student spots around /, 'Entdecke alle $1 Studenten-Spots rund um ')
+    .replace(/^Sorted by distance from /, 'Sortiert nach Entfernung ab ');
+}
+function translateDOM(root) {
+  if (set.lang !== 'de' || !root) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  var node;
+  while ((node = w.nextNode())) {
+    if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) continue;
+    var v = tx(node.nodeValue);
+    if (v !== node.nodeValue) node.nodeValue = v;
+  }
+}
+
+// 14. Render & Navigation
+function setOpt(k, v) {
+  set[k] = v;
+  sv('stood_set', set);
+  render();
+}
+function setTheme(t) {
+  sv('stood_theme', t);
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  render();
+}
+function go(s) {
+  scr = s;
+  render();
+}
+function enter() {
+  var s = curSchool();
+  mc = [s.la, s.lo];
+  scr = 'app';
+  tab = 'home';
+  render();
+}
+function eye(id) {
+  var e = $('#' + id);
+  if (!e) return;
+  e.type = e.type === 'password' ? 'text' : 'password';
+  e.nextElementSibling.innerHTML = ic(e.type === 'password' ? 'eye' : 'eyeoff');
+}
+
+function render() {
+  nopen = false;
+  document.documentElement.lang = set.lang === 'de' ? 'de' : 'en';
+  var root = $('#root');
+  if (!root) return;
+  root.innerHTML = S[scr]();
+  if (scr === 'app') {
+    var pg = $('#pg');
+    if (pg) pg.innerHTML = T[tab]();
+    if (tab === 'home') {
+      hl();
+      hs();
+    } else if (tab === 'map') {
+      drawMap();
+    }
+  }
+  document.body.style.fontSize = { s: '14px', m: '15.5px', l: '18px' }[set.size] || '15.5px';
+  translateDOM(root);
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+// Synchronous Boot
+render();
+</script>
+</body>
+</html>
